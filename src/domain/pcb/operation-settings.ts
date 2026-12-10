@@ -153,11 +153,11 @@ export function recommendedKinds(role: Role, method: DrillMethod): string[] {
 
 const isPcbPreset = (preset: CuttingPreset) => /\bpcb\b/i.test(preset.name)
 
-/** The id of Spinnvill's own PCB preset for a cutter (`cutterPreset`), which no library preset has. */
+/** The id of NuVoxel Machines' own PCB preset for a cutter (`cutterPreset`), which no library preset has. */
 export const CUTTER_PRESET_ID = "spinnvill-pcb-cutter"
 
 /**
- * Spinnvill's own values for cutting FR4 with a flat end mill, by its diameter D (mm): depth per
+ * NuVoxel Machines' own values for cutting FR4 with a flat end mill, by its diameter D (mm): depth per
  * pass 0.18 × D, from 0.1 to 0.6 mm, in steps of 0.05; feed 280 × D mm/min, from 150 to 1000, in
  * steps of 50, and half that for a tool that is not carbide (HSS); plunge a third of the feed,
  * from 50 to 300 mm/min. A 3.175 mm carbide O-flute takes 0.55 mm at 900 mm/min, plunging at
@@ -185,7 +185,7 @@ const highSpeedSteel = (tool: Tool) =>
   /\bhss\b|high[\s-]*speed/i.test(tool.material ?? "")
 
 /**
- * Spinnvill's own PCB preset for an outline or Mill drill operation's flat end mill
+ * NuVoxel Machines' own PCB preset for an outline or Mill drill operation's flat end mill
  * (`CUTTER`), at the spindle speed the operation defaults to; null for another operation or a
  * tapered tool.
  */
@@ -207,7 +207,7 @@ export function cutterPreset(
   return {
     ...createPreset(),
     id: CUTTER_PRESET_ID,
-    name: "PCB (Spinnvill default)",
+    name: "PCB (NuVoxel Machines default)",
     material: "FR4",
     rpm: speed?.type === "number" ? speed.default : null,
     feedRate: feed,
@@ -215,13 +215,13 @@ export function cutterPreset(
     stepdown: stepped(CUTTER.depthPerDiameter * diameter, CUTTER.depth),
     useStepdown: true,
     description:
-      "Spinnvill's own values for FR4, from the cutter's diameter; not the tool vendor's.",
+      "NuVoxel Machines' own values for FR4, from the cutter's diameter; not the tool vendor's.",
   }
 }
 
 /**
  * The presets an operation can apply with a tool: the tool's own, then, where it has no PCB
- * preset, Spinnvill's for an outline or Mill drill cutter (`cutterPreset`).
+ * preset, NuVoxel Machines' for an outline or Mill drill cutter (`cutterPreset`).
  */
 export function operationPresets(
   tool: Tool,
@@ -244,7 +244,7 @@ export const operationPreset = (
   operationPresets(tool, role, method).find((preset) => preset.id === id)
 
 /**
- * A preset named PCB, the tool's own before Spinnvill's (`operationPresets`), else one for the
+ * A preset named PCB, the tool's own before NuVoxel Machines' (`operationPresets`), else one for the
  * stock material; never an arbitrary first preset.
  */
 export function preferredPreset(

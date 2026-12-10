@@ -387,7 +387,7 @@ function coveredOpenings(skipped, parameters) {
 }
 
 /**
- * `laidOut`: Spinnvill laid out the cuts in pcb2gcode's program (`maskProgram`); "laser": it
+ * `laidOut`: NuVoxel Machines laid out the cuts in pcb2gcode's program (`maskProgram`); "laser": it
  * wrote the laser's moves from pcb2gcode's shapes (`laserProgram`).
  */
 export function augmentProgram(
@@ -402,7 +402,7 @@ export function augmentProgram(
       `; Input: ${comment(file.name)} | SHA256 ${createHash("sha256").update(file.content).digest("hex")}`
   )
   return [
-    "; Spinnvill PCB",
+    "; NuVoxel Machines PCB",
     `; Toolpath: ${comment(label)}`,
     ...sources,
     augmentNote(laidOut),
@@ -414,9 +414,9 @@ export function augmentProgram(
 
 function augmentNote(laidOut) {
   if (laidOut === "laser")
-    return "; Spinnvill wrote the laser's moves from pcb2gcode's outlines of the layer; S is the share of full power. The machine's laser mode wraps them when the plate compiles. Review setup and focus before Run."
+    return "; NuVoxel Machines wrote the laser's moves from pcb2gcode's outlines of the layer; S is the share of full power. The machine's laser mode wraps them when the plate compiles. Review setup and focus before Run."
   if (laidOut)
-    return "; pcb2gcode's setup and end follow unchanged; Spinnvill laid out the passes in each opening. Review setup and tooling before Run."
+    return "; pcb2gcode's setup and end follow unchanged; NuVoxel Machines laid out the passes in each opening. Review setup and tooling before Run."
   return "; Original machining commands follow unchanged. Review setup and tooling before Run."
 }
 
@@ -558,7 +558,7 @@ export async function generate(
             // pcb2gcode's single pass plunges where it cuts: never run it in place of the rings.
             if (!cleared.skipped.length && cutsBelowSurface(produced))
               throw new Error(
-                `${names[role]}: Spinnvill could not read the openings in pcb2gcode's mask program, so it cannot lay out their passes.`
+                `${names[role]}: NuVoxel Machines could not read the openings in pcb2gcode's mask program, so it cannot lay out their passes.`
               )
             throw new InputError(
               `No mask opening is wider than the ${millimetres(parameters.maskDiameter)} tool after the ${millimetres(parameters.maskInset)} pad inset: choose a narrower tool or a smaller pad inset.`
@@ -633,7 +633,7 @@ export async function generate(
     programs.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name))
     const warnings = [
       "Machining values are examples, not a verified tool/material recipe. Confirm work zero, tooling, clearances and depth before Run.",
-      "SVGs show pcb2gcode geometry before back-side mirroring. Spinnvill previews the actual generated CNC coordinates.",
+      "SVGs show pcb2gcode geometry before back-side mirroring. NuVoxel Machines previews the actual generated CNC coordinates.",
     ]
     if (
       files.some((file) => sideOf(file.role) === "back") ||

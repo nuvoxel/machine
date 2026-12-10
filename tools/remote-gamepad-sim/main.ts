@@ -47,7 +47,7 @@ const { values } = parseArgs({
 
 if (values.help) {
   console.log(`Remote gamepad panel simulator options:
-  --host <IPv4>       where Spinnvill listens (default 127.0.0.1)
+  --host <IPv4>       where NuVoxel Machines listens (default 127.0.0.1)
   --port <n>          its UDP port (default ${REMOTE_GAMEPAD_DEFAULT_PORT})
   --panel <id>        the panel ID to pair in Settings › Remote gamepad (default sim-panel)
   --key <hex>         the pairing key entered there (32 hex characters)
@@ -59,8 +59,8 @@ if (values.help) {
       drop    LB held and the stick pushed, then the panel goes silent for 2 s (fail-safe)
       stop    B pressed for 200 ms every 4 s
       unplug  the pad disconnects from the panel for 1 s every 4 s
-      replay  sends one old state again (Spinnvill refuses it)
-      forged  sends states sealed with another key (Spinnvill refuses them)`)
+      replay  sends one old state again (NuVoxel Machines refuses it)
+      forged  sends states sealed with another key (NuVoxel Machines refuses them)`)
   process.exit(0)
 }
 
@@ -186,14 +186,16 @@ socket.on("message", (data) => {
       `Session ${session}: sending every ${reply.periodMs} ms, stale after ${reply.staleMs} ms`
     )
   } else if (reply.type === "rehello") {
-    console.log("Spinnvill asks for a new session")
+    console.log("NuVoxel Machines asks for a new session")
     session = null
   } else if (reply.type === "ack" && reply.session === session) {
     lastAckAt = Date.now()
     if (reply.armed !== armed) {
       armed = reply.armed
       console.log(
-        armed ? "Spinnvill armed this pad" : "Spinnvill: pad not armed"
+        armed
+          ? "NuVoxel Machines armed this pad"
+          : "NuVoxel Machines: pad not armed"
       )
     }
   }
@@ -214,7 +216,7 @@ setInterval(() => {
   const state = padAt(script, ms)
   if (state === null) {
     if (!silent)
-      console.log("Silent (no states): Spinnvill must release the pad")
+      console.log("Silent (no states): NuVoxel Machines must release the pad")
     silent = true
     return
   }

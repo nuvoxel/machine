@@ -98,7 +98,7 @@ export const Z1_PROBING_NC: ProbingNc = {
   select: (probe) => ["M5", "G21 G90", `M6 T${probe.number}`, "M491"],
   /**
    * M491 repeats what a change that changes tools did, so combining leaves it out after one. M6
-   * changes tools after a change to another tool, and, in a Spinnvill job, as the program's first
+   * changes tools after a change to another tool, and, in a NuVoxel Machines job, as the program's first
    * change before the spindle starts, since the job clears the held tool for it first on the Z1,
    * which changes tools by hand (its tool reset). Otherwise the probe may already be held: after
    * an earlier change to it, from before the run where the spindle starts before the first

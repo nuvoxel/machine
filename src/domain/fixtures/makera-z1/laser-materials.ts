@@ -191,7 +191,7 @@ const Z1_STARTING_GUESSES: readonly LaserMaterialSeed[] = [
       "A starting guess, not a tested setting: confirm it with a test grid on the same laminate. The char should only discolour the surface; lower the power or raise the speed if it cuts into the glass weave. FR4 is glass-reinforced epoxy with a brominated flame retardant: lasering it gives off harmful fumes, so keep the enclosure closed and the extraction running.",
     source: {
       kind: "reference",
-      title: "Spinnvill starting guess, to confirm with a test grid",
+      title: "NuVoxel Machines starting guess, to confirm with a test grid",
       url: null,
     },
     verified: false,

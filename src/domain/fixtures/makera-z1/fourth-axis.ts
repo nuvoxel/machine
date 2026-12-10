@@ -7,7 +7,7 @@ import { Fixture } from "../fixture"
 import type { Chuck, Clamping } from "../fixture"
 
 /*
- * Spinnvill's models of Makera's Z1 4th axis module are split from Makera's own model of it
+ * NuVoxel Machines' models of Makera's Z1 4th axis module are split from Makera's own model of it
  * (scripts/models/z1-fourth-axis.py), whose coordinates the measurements below are in: the
  * rotation axis along X at Y 0, Z 0, the base's underside at Z −45.
  */

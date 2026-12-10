@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Spinnvill's model of the Makera Z1 Low-Profile Vise, as two parts that are placed apart: the vise
+NuVoxel Machines' model of the Makera Z1 Low-Profile Vise, as two parts that are placed apart: the vise
 (its body with the fixed jaw, which is screwed to the bed) and its movable jaw (which slides
 along the body's T-slots and is placed for each job). Writes one STEP file for each, with stepped or flat jaw plates, beside this
 script; scripts/z1-low-profile-vise.mjs turns them into the bundled models:

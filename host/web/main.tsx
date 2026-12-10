@@ -129,7 +129,7 @@ function Monitor({ token, onLogout }: { token: string; onLogout: () => void }) {
     <main className="mx-auto flex max-w-7xl flex-col gap-5 p-5">
       <Card>
         <CardHeader>
-          <CardTitle>Spinnvill host</CardTitle>
+          <CardTitle>NuVoxel Machines host</CardTitle>
           <CardDescription>
             One machine owner · browser monitoring
           </CardDescription>

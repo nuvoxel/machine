@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Splits Makera's own model of the Z1 4th axis module into the parts Spinnvill draws: the module
+Splits Makera's own model of the Z1 4th axis module into the parts NuVoxel Machines draws: the module
 (headstock, base, rail and chuck body), its four jaws each on their own, as Makera draws them and
 reversed, which slide onto the stock, and the tailstock, which slides along the rail. Writes one STEP
 file for each into out/makera-z1-fourth-axis/ (not committed: they are Makera's geometry);

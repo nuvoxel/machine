@@ -8,7 +8,7 @@ import type { Clamping } from "../fixture"
 import { MACHINED_ALUMINIUM } from "./aluminium"
 
 /*
- * Spinnvill's model of Makera's Z1 Low-Profile Vise (scripts/models/z1-low-profile-vise.py,
+ * NuVoxel Machines' model of Makera's Z1 Low-Profile Vise (scripts/models/z1-low-profile-vise.py,
  * where its dimensions are listed). Makera publishes none: they were measured from a vise, and
  * its holes are placed where the bed's are, so the vise is placed by the bed's own holes.
  */

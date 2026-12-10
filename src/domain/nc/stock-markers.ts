@@ -37,7 +37,7 @@ export type MarkedStock = {
 
 const PREFIX = ";@SPINNVILL|"
 
-/** Spinnvill's markers (`;@SPINNVILL|TYPE|key=value|…`) by their type, in program order. */
+/** NuVoxel Machines' markers (`;@SPINNVILL|TYPE|key=value|…`) by their type, in program order. */
 function markers(
   lines: readonly string[]
 ): ReadonlyMap<string, readonly Readonly<Record<string, string>>[]> {
@@ -107,7 +107,7 @@ function fixture(
 }
 
 /**
- * The stock a program describes in Spinnvill's markers, as the Makera Z1 post for Fusion 360
+ * The stock a program describes in NuVoxel Machines' markers, as the Makera Z1 post for Fusion 360
  * writes them, in millimetres, on `fallback`'s other properties:
  * - `;@SPINNVILL|STOCK|width=…|depth=…|height=…`, its size along X, Y and Z;
  * - `;@SPINNVILL|WORK_ORIGIN|x=…|y=…|z=…`, the program's zero from its front-left bottom corner;

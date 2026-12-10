@@ -108,8 +108,8 @@ export function FusionSource({ onDone }: { onDone: () => void }) {
             </EmptyMedia>
             <EmptyTitle>Set up connection with Fusion 360</EmptyTitle>
             <EmptyDescription>
-              In Autodesk Fusion, click Spinnvill › Connect to Spinnvill. A
-              dialog will appear here to enter the six-digit code.
+              In Autodesk Fusion, click NuVoxel Machines › Connect to Spinnvill.
+              A dialog will appear here to enter the six-digit code.
             </EmptyDescription>
           </EmptyHeader>
           <Button
@@ -118,7 +118,7 @@ export function FusionSource({ onDone }: { onDone: () => void }) {
             size="sm"
             nativeButton={false}
             render={
-              <a href="https://github.com/passeride/openspindle/blob/main/docs/fusion360.md">
+              <a href="https://github.com/nuvoxel/machine/blob/main/docs/fusion360.md">
                 Learn More <ArrowUpRightIcon />
               </a>
             }

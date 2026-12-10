@@ -1,21 +1,21 @@
-# Spinnvill
+# NuVoxel Machines
 
-![Spinnvill logo](docs/spinnvill-logo.jpg)
+NuVoxel Machines is a free desktop app for preparing, checking and running jobs on a Makera Z1 CNC machine, for macOS, Windows and Linux. Nothing moves the machine until you run a job or use a control, and every command is checked against what the machine reports.
 
-Spinnvill is an independent fork of [OpenSpindle](https://github.com/openspindle/openspindle). Original copyright and the MIT license are preserved in [LICENSE](LICENSE). Existing projects and tool libraries remain readable; their format identifiers and the identifiers used by older integrations are kept for compatibility.
+**[Download the latest release](https://github.com/nuvoxel/machine/releases/latest)**, or get it from [nuvoxel.com](https://nuvoxel.com). Installed apps tell you when a new release is out; releases signed with NuVoxel's key are marked Official ([Updates](docs/releasing.md#updates)).
 
-Spinnvill is a desktop app for preparing, checking and running jobs on a Makera Z1 CNC machine. Nothing moves the machine until you run a job or use a control, and every command is checked against what the machine reports.
+NuVoxel Machines is NuVoxel's build of [Spinnvill](https://github.com/passeride/openspindle), itself an independent fork of [OpenSpindle](https://github.com/openspindle/openspindle). Original copyright and the MIT license are preserved in [LICENSE](LICENSE). Projects and tool libraries from Spinnvill and OpenSpindle open as they are, and an installed app picks up their settings the first time it starts; their format identifiers and the identifiers used by older integrations are kept for compatibility.
 
 ![The Job tab running a PCB job on a Z1: the run's stages, the 3D view with the machine's camera feed, the G-code as the machine receives it and the console](docs/images/job.webp)
 
 > [!WARNING]
-> Spinnvill is early ALPHA software for a machine that can hurt you and itself. Some features have not run on a real Z1 yet: see [Status and safety](#status-and-safety). Review every program before you run it, and keep the machine's emergency stop within reach.
+> NuVoxel Machines is early ALPHA software for a machine that can hurt you and itself. Some features have not run on a real Z1 yet: see [Status and safety](#status-and-safety). Review every program before you run it, and keep the machine's emergency stop within reach.
 
 ## What's different from OpenSpindle?
 
-Spinnvill keeps OpenSpindle's Makera Z1 controller, plate-based workspace, NC import, Fusion 360 integration, PCB workflows and firmware-aware preview, and extends them into a more complete workshop environment. The following comparison describes the features on Spinnvill's `main` branch, not necessarily every downloadable release. It is relative to [upstream OpenSpindle](https://github.com/openspindle/openspindle); see the [live source comparison](https://github.com/passeride/openspindle/compare/openspindle:main...passeride:main) for the exact code differences.
+NuVoxel Machines keeps OpenSpindle's Makera Z1 controller, plate-based workspace, NC import, Fusion 360 integration, PCB workflows and firmware-aware preview, and extends them into a more complete workshop environment. The following comparison describes the features on the `main` branch, not necessarily every downloadable release. It is relative to [upstream OpenSpindle](https://github.com/openspindle/openspindle); most of it comes from Spinnvill, whose [live source comparison](https://github.com/passeride/openspindle/compare/openspindle:main...passeride:main) shows the exact code differences.
 
-| Area                 | What's added or extended in Spinnvill                                                                                   |
+| Area                 | What's added or extended                                                                                                |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Built-in CAM         | Dedicated Facing wizard, cutting-data calculator, reusable machining processes and parametric engraving                 |
 | FreeCAD              | Job/operation handoff with stock, finished model, material and shared cutter library                                    |
@@ -23,11 +23,11 @@ Spinnvill keeps OpenSpindle's Makera Z1 controller, plate-based workspace, NC im
 | Simulation & 3D      | Stock-removal playback, V-bit geometry, selectable height-field/volumetric engines, reference models and layer controls |
 | Machine connectivity | Experimental USB serial alongside TCP/Wi-Fi, more resilient session handling                                            |
 | Machine protection   | Tool-setter visualization, clearance and spindle-start checks, bounded probing safeguards                               |
-| Operator controls    | SpaceMouse, gamepad Step jogging (local or on a FillaPanel), live feed/spindle overrides and spindle fan control         |
+| Operator controls    | SpaceMouse, gamepad Step jogging (local or on a FillaPanel), live feed/spindle overrides and spindle fan control        |
 | Probing & metrology  | Optional guided setup, inspection, repeatability, probe-tip and Anchor 1 calibration                                    |
 | Job history          | Persistent archives of actual runs, original/prepared NC, frozen setup and optional camera images                       |
 | Always-on host       | Authenticated browser monitor, remote FreeCAD inbox, shared library and dual-camera timelapses                          |
-| Desktop & workflow   | Linux AppImage builds, fork CI packages, Save/Save As, persistent navigation preferences and Spinnvill branding         |
+| Desktop & workflow   | Linux AppImage builds, fork CI packages, Save/Save As, persistent navigation preferences and NuVoxel branding           |
 
 ### Built-in CAM and guided setup
 
@@ -61,7 +61,7 @@ See [Laser](docs/laser.md).
 
 ### FreeCAD integration and shared tooling
 
-- The companion [FreeCAD Makera Bridge](https://github.com/passeride/FreeCadMakeraBridge) can hand off a full CAM job or an individual operation to Spinnvill. The `.ospjob` package includes NC, checksum, stock bounds, a finished-part mesh in work coordinates, and available material metadata.
+- The companion [FreeCAD Makera Bridge](https://github.com/passeride/FreeCadMakeraBridge) can hand off a full CAM job or an individual operation to NuVoxel Machines. The `.ospjob` package includes NC, checksum, stock bounds, a finished-part mesh in work coordinates, and available material metadata.
 - Import FreeCAD tool comments and cutter definitions, retain stable tool identities independently of machine T numbers, and exchange versioned `.osptools` libraries with geometry and cutting presets. Review conflicts before replacing existing definitions; local machine offsets and tool models are not silently replaced by preset-only updates.
 - View the desired finished model alongside stock and toolpaths; manually import STEP/GLB reference models, adjust their display alignment and compare nominal remaining material to the intended shape. Display changes do not change the actual work coordinates or NC.
 - Preserve material appearance and available FreeCAD properties, with a shared material editor, PBR colour, roughness, metalness and procedural textures. Physical properties are informational, not automatic cutting recommendations.
@@ -120,9 +120,9 @@ See [Always-on host](docs/always-on-host.md) and [Two cameras and job timelapses
 
 - Windows and Linux package builds for the fork, including Linux x64 AppImage; macOS packaging retained. Build artifacts and tagged releases may differ from the latest main branch.
 - Save/Save As, a centred project filename and unsaved-change indicator; existing STEP-NC projects and legacy exchange identifiers remain compatible.
-- Independent Spinnvill logo, application identity and renamed integrations, while preserving OpenSpindle attribution and MIT licensing.
+- Independent application identity and renamed integrations, while preserving OpenSpindle attribution and MIT licensing.
 
-**Maturity:** Spinnvill remains alpha software. USB on physical Z1 hardware, physical gamepad and guided machining workflows, FreeCAD round trips in installed environments, and host/camera performance on actual hardware require operator verification. The material-removal views are nominal simulations, not safety certifications. See [Status and safety](#status-and-safety) and the [manual test checklist](TESTING-NOW.md).
+**Maturity:** NuVoxel Machines remains alpha software. USB on physical Z1 hardware, physical gamepad and guided machining workflows, FreeCAD round trips in installed environments, and host/camera performance on actual hardware require operator verification. The material-removal views are nominal simulations, not safety certifications. See [Status and safety](#status-and-safety) and the [manual test checklist](TESTING-NOW.md).
 
 ## Core features inherited and extended from OpenSpindle
 
@@ -160,26 +160,31 @@ See [Always-on host](docs/always-on-host.md) and [Two cameras and job timelapses
 
 ## Install
 
-**macOS:** download `Spinnvill-<version>-universal.dmg` from the [latest release](../../releases/latest) and drag Spinnvill to **Applications**. Allow local network access when macOS asks, or Spinnvill cannot reach the machine; you can turn it on later in **System Settings › Privacy & Security › Local Network**.
+Download the file for your computer from the [latest release](https://github.com/nuvoxel/machine/releases/latest):
 
-**Windows:** download `Spinnvill-Setup-<version>.exe` from the [latest release](../../releases/latest) and run it: it installs Spinnvill for your user, without administrator rights, and starts it. The installer is for x64 PCs and runs on Windows on Arm too. It is not signed yet, so Windows warns before running it: choose **More info**, then **Run anyway**. Allow Spinnvill through the firewall when Windows asks, or it does not find machines on the network; entering a machine's IP address works either way.
+| Computer                         | File                                         |
+| -------------------------------- | -------------------------------------------- |
+| Mac (Apple silicon or Intel)     | `NuVoxel-Machines-<version>-universal.dmg`   |
+| Windows (x64, or Windows on Arm) | `NuVoxel-Machines-Setup-<version>.exe`       |
+| Linux (x64)                      | `NuVoxel-Machines-<version>-x86_64.AppImage` |
 
-**Linux (x64):** download the AppImage from the repository's release or a
-[Windows and Linux packages build](docs/releasing.md#packages-on-a-fork).
-Mark it executable and open it. For FreeCAD handoff, select that executable
-AppImage as the Spinnvill program.
+**macOS:** open the DMG and drag NuVoxel Machines to **Applications**. Until NuVoxel's builds are notarized by Apple, macOS refuses to open it the first time: open it once, then choose **Open Anyway** in **System Settings › Privacy & Security**. Allow local network access when macOS asks, or NuVoxel Machines cannot reach the machine; you can turn it on later in **System Settings › Privacy & Security › Local Network**.
+
+**Windows:** run the installer: it installs NuVoxel Machines for your user, without administrator rights, and starts it. It is not signed yet, so Windows warns before running it: choose **More info**, then **Run anyway**. Allow NuVoxel Machines through the firewall when Windows asks, or it does not find machines on the network; entering a machine's IP address works either way.
+
+**Linux:** mark the AppImage executable and open it. For FreeCAD handoff, select that executable AppImage as the NuVoxel Machines program.
 
 ## Quick start
 
 1. **Connect:** click the device card in **Prepare** and choose your Z1, enter its IP address, or use **Scan USB** for the experimental [USB serial transport](docs/usb-serial.md).
-2. **Import:** drop your CAM's NC files on the window, open them with Spinnvill from Finder or Explorer, or choose **File › Import…** or **File › Import from Fusion 360**. When a program splits into operations, or holds what the Z1 would not run as written, Spinnvill asks first: which plate it goes to, how to split it and how to fix it.
+2. **Import:** drop your CAM's NC files on the window, open them with NuVoxel Machines from Finder or Explorer, or choose **File › Import…** or **File › Import from Fusion 360**. When a program splits into operations, or holds what the Z1 would not run as written, NuVoxel Machines asks first: which plate it goes to, how to split it and how to fix it.
 3. **Set up:** place the stock, set the work origin and assign the tools that were not matched from your library.
 4. **Check:** play the program back on the **Job** tab.
 5. **Run:** once the run checklist passes. **Machine › Stop** (⌘. on macOS, Ctrl+. on Windows) stops at any time.
 
 ### SpaceMouse navigation
 
-Spinnvill detects compatible 3Dconnexion SpaceMouse and SpaceNavigator controllers in **Prepare** and **Job**. In **Settings › SpaceMouse**, choose which direction zooms, turn pan/zoom or rotation on or off, and set sensitivity and direction per axis. The other zoom direction pans vertically. **Dominant axis** uses only the strongest enabled input at a time. The six live meters show the input before navigation settings are applied. The 3D view keeps Z pointing up, so roll is shown on the meter only. **Center input** takes the cap's resting position as neutral for the current connection. Navigation preferences are saved automatically.
+NuVoxel Machines detects compatible 3Dconnexion SpaceMouse and SpaceNavigator controllers in **Prepare** and **Job**. In **Settings › SpaceMouse**, choose which direction zooms, turn pan/zoom or rotation on or off, and set sensitivity and direction per axis. The other zoom direction pans vertically. **Dominant axis** uses only the strongest enabled input at a time. The six live meters show the input before navigation settings are applied. The 3D view keeps Z pointing up, so roll is shown on the meter only. **Center input** takes the cap's resting position as neutral for the current connection. Navigation preferences are saved automatically.
 
 The mouse wheel zooms the work view. Wheel events that arrive during or shortly after a forward or backward SpaceMouse push or tilt are ignored in the work view to reduce driver-emulated scrolling. This also affects wheel input from a regular mouse if both devices are used at the same time.
 
@@ -210,7 +215,7 @@ If something behaves differently, **Help › Export Protocol Trace…** saves th
 - [Probing](docs/probing.md): [Z surface](docs/touch-off.md), [height map](docs/height-map.md), [outline trace](docs/outline-trace.md), and [corners and centres](docs/3d-probing.md) with the 3D probe
 - [PCB operations](docs/pcb.md) from KiCad Gerber and Excellon files, the [PCB tab](docs/pcb.md#pcb-tab), their [process order](docs/pcb.md#process-order), and setting up pcb2gcode, with [dowel holes](docs/dowel-holes.md) to put a board back or flip it on locating pins
 - [Laser](docs/laser.md): the Z1 laser module, PCB mask and silkscreen, the test grid and the laser material library
-- [Patterns / Textures](docs/patterns.md): a standalone Rust/WASM formula generator, ten engraving presets, and editing a Spinnvill operation
+- [Patterns / Textures](docs/patterns.md): a standalone Rust/WASM formula generator, ten engraving presets, and editing a NuVoxel Machines operation
 - [Fusion 360](docs/fusion360.md): install the add-in, connect, and import and update NC programs
 - [Stored anchors](docs/stored-anchors.md), [models](docs/models.md) and [design rules](docs/design-rules.md)
 - [Device controls](docs/device-controls.md) and [diagnosis](docs/device-controls.md#diagnosis), [running programs](docs/device-jobs.md) and [the height map](docs/device-height-map.md)
@@ -247,6 +252,6 @@ The release pull request updates the version and CHANGELOG.md ([releasing](docs/
 
 ## Acknowledgements
 
-Framing, model identification and the probing sequences are documented in [Makera's Z1 firmware](https://github.com/MakeraInc/MakeraZ1Firmware/tree/b3a2e26a9eaa2b01358f74ccdef549b993a08175), and discovery and the file transfer in [Makera's controller](https://github.com/MakeraInc/CarveraController/tree/3914c912452f83fbd5b5d90c730cb78795198438). The camera stream is the one the Z1's own web page shows, at the frame size its configuration sets, numbered as in [Espressif's camera driver](https://github.com/espressif/esp32-camera/blob/2bba0d1d57219ddacd18d2c5701927e1884a51d1/driver/sensor.c#L26-L54). Spinnvill implements these protocols itself and includes none of that code.
+Framing, model identification and the probing sequences are documented in [Makera's Z1 firmware](https://github.com/MakeraInc/MakeraZ1Firmware/tree/b3a2e26a9eaa2b01358f74ccdef549b993a08175), and discovery and the file transfer in [Makera's controller](https://github.com/MakeraInc/CarveraController/tree/3914c912452f83fbd5b5d90c730cb78795198438). The camera stream is the one the Z1's own web page shows, at the frame size its configuration sets, numbered as in [Espressif's camera driver](https://github.com/espressif/esp32-camera/blob/2bba0d1d57219ddacd18d2c5701927e1884a51d1/driver/sensor.c#L26-L54). NuVoxel Machines implements these protocols itself and includes none of that code.
 
-The About panel lists the open-source libraries Spinnvill is built with, such as Electron, React and three.js, with their licenses.
+The About panel lists the open-source libraries NuVoxel Machines is built with, such as Electron, React and three.js, with their licenses.

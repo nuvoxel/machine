@@ -263,7 +263,7 @@ const laserMask = (role: string) =>
  *   layer takes the material the kit picks for it (`layerMaterial`). Without one, a silkscreen
  *   starts suppressed.
  * - Each takes a library tool for what it does (`defaultTool`), with its PCB preset, else for an
- *   outline or Mill drill end mill without one Spinnvill's values for its cutter
+ *   outline or Mill drill end mill without one NuVoxel Machines' values for its cutter
  *   (`cutterPreset`), else its preset for the stock's material.
  */
 export function importDefaults(

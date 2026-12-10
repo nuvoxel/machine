@@ -177,7 +177,7 @@ export function laserGridBody(params: LaserGridParams): string {
       ? `${number(params.size)} mm squares`
       : `rows of ${params.padCount} pads, ${number(params.padDiameter)} mm at ${number(params.padPitch)} mm pitch`
   return [
-    "; Spinnvill laser test grid",
+    "; NuVoxel Machines laser test grid",
     `; Cells: ${cell}, ${params.fill === "raster" ? "rastered" : "each shape filled"}`,
     `; Rows from the front: power ${percent.join(", ")}`,
     `; Columns from the left: speed ${speeds.join(", ")} mm/min`,

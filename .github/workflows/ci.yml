@@ -51,32 +51,47 @@ jobs:
           fi
 
   fork-packages:
-    name: Windows and Linux installers
+    name: Desktop installers
     needs: checks
     if: github.repository != 'openspindle/openspindle' && github.event_name != 'pull_request'
     uses: ./.github/workflows/desktop-packages.yml
 
+  # A tag on a repository without the signed-release setup (release.yml) drafts the release
+  # from these packages, with the NuVoxel release manifest that lists them. The draft stays a
+  # draft: the maintainer signs the manifest with NuVoxel's key, which never goes into CI, and
+  # publishes it (scripts/sign-release.sh, docs/releasing.md).
   fork-release-draft:
-    name: Draft Windows and Linux release
+    name: Draft release
     needs: fork-packages
     if: github.event_name == 'push' && github.ref_type == 'tag' && vars.RELEASE_APP_CLIENT_ID == ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
-          pattern: Spinnvill-*-x64-*
+          pattern: NuVoxel-Machines-*
           path: release-assets
           merge-multiple: true
-      - name: Create draft with both packages
+      - name: Make the release manifest
+        run: |
+          node scripts/release-manifest.mjs make release-assets
+          node scripts/release-manifest.mjs verify release-assets
+      - name: Create the draft with every package
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
-            --title "Spinnvill $GITHUB_REF_NAME" --generate-notes release-assets/*
+            --title "NuVoxel Machines ${GITHUB_REF_NAME#v}" --generate-notes release-assets/*
+          echo "::notice::$GITHUB_REF_NAME is a draft until it is signed and published: scripts/sign-release.sh $GITHUB_REF_NAME --publish"
 
   signed-release:
     name: Signed release
@@ -121,8 +136,8 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           version=$(node -p "require('./package.json').version")
-          file="Spinnvill-$version-${HEAD_SHA::7}-universal-mac.zip"
-          ditto -c -k --keepParent release/mac-universal/Spinnvill.app "$file"
+          file="NuVoxel-Machines-$version-${HEAD_SHA::7}-universal-mac.zip"
+          ditto -c -k --keepParent "release/mac-universal/NuVoxel Machines.app" "$file"
           echo "file=$file" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -145,7 +160,7 @@ jobs:
             echo "[$FILE]($URL): the universal app, ad-hoc signed and not notarized."
             echo
             echo "- macOS blocks its first launch: open it once, then choose **Open Anyway** in System Settings → Privacy & Security."
-            echo "- Quit an installed Spinnvill first: this build uses the same data folder, and only one runs at a time."
+            echo "- Quit an installed NuVoxel Machines first: this build uses the same data folder, and only one runs at a time."
             echo "- It does not update itself."
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -180,8 +195,8 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           version=$(node -p "require('./package.json').version")
-          file="Spinnvill-Setup-$version-${HEAD_SHA::7}.exe"
-          mv "release/Spinnvill-Setup-$version.exe" "$file"
+          file="NuVoxel-Machines-Setup-$version-${HEAD_SHA::7}.exe"
+          mv "release/NuVoxel-Machines-Setup-$version.exe" "$file"
           echo "file=$file" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -204,6 +219,6 @@ jobs:
             echo "[$FILE]($URL): the x64 installer, not signed."
             echo
             echo "- Windows warns before it runs it: choose **More info**, then **Run anyway**."
-            echo "- It replaces an installed Spinnvill and uses the same data folder."
+            echo "- It replaces an installed NuVoxel Machines and uses the same data folder."
             echo "- It does not update to the release it becomes: install that once it is published."
           } >> "$GITHUB_STEP_SUMMARY"

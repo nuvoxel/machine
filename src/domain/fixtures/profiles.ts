@@ -305,7 +305,7 @@ const kitProfile = (
   bundle: kit.version,
 })
 
-/** A device's first profile: its machine's kit, or no fixtures when Spinnvill has none. */
+/** A device's first profile: its machine's kit, or no fixtures when NuVoxel Machines has none. */
 export function defaultFixtureProfile(
   device?: ConnectedDevice | null,
   definitions?: readonly FixtureDefinition[]

@@ -1,5 +1,5 @@
 [Unit]
-Description=Spinnvill CNC monitor host
+Description=NuVoxel Machines CNC monitor host
 After=network-online.target
 Wants=network-online.target
 

@@ -71,7 +71,7 @@ try {
     else throw reason
   }
   if (!stale)
-    throw new Error("Another Spinnvill host owns this data directory.")
+    throw new Error("Another NuVoxel Machines host owns this data directory.")
   await rm(lockPath)
   lock = await open(lockPath, "wx")
 }
@@ -536,7 +536,7 @@ server.requestTimeout = 120000
 server.headersTimeout = 10000
 server.listen(port, bind, () =>
   process.stdout.write(
-    `Spinnvill monitor listening on ${bind}:${port}. Commands: status, discover, usb, connect-usb <id> [camera-IPv4], disconnect, connect <IPv4> <port>, run <inbox-id> <package-sha256>, stop, pause, resume. Browser access is monitor-only.\n`
+    `NuVoxel Machines monitor listening on ${bind}:${port}. Commands: status, discover, usb, connect-usb <id> [camera-IPv4], disconnect, connect <IPv4> <port>, run <inbox-id> <package-sha256>, stop, pause, resume. Browser access is monitor-only.\n`
   )
 )
 const terminal = createInterface({

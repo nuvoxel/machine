@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Tessellates Spinnvill's STEP models of the Makera Z1 Vacuum Bed with OpenCascade, then writes
+ * Tessellates NuVoxel Machines' STEP models of the Makera Z1 Vacuum Bed with OpenCascade, then writes
  * the vacuum plate and its MDF board models:
  *
  *   node scripts/z1-vacuum-bed.mjs
  *
- * The STEP files are Spinnvill's own, made by scripts/models/z1-vacuum-bed.py (CadQuery), in
+ * The STEP files are NuVoxel Machines' own, made by scripts/models/z1-vacuum-bed.py (CadQuery), in
  * millimetres, Z up, in the frames Z1VacuumBed and Z1VacuumBedMdf are measured in. The GLBs are
  * written by the app's own writer (src/formats/models/glb.ts) and name their source, its SHA-256
  * and the conversion settings.
@@ -92,7 +92,7 @@ for (const model of MODELS) {
   const glb = writeGlb(mesh, {
     name: model.title,
     generator:
-      "Spinnvill vacuum bed (scripts/z1-vacuum-bed.mjs, occt-import-js)",
+      "NuVoxel Machines vacuum bed (scripts/z1-vacuum-bed.mjs, occt-import-js)",
     color: model.color,
     extras: {
       source,

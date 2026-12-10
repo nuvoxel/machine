@@ -3,13 +3,13 @@ import { LocalIPv4Schema } from "../../machine/contract/primitives.ts"
 import { RemotePanelIdSchema } from "./remote-gamepad-wire.ts"
 
 /**
- * A FillaPanel's HTTP API, version 1 (docs/fillapanel.md): what Spinnvill reads from a panel
+ * A FillaPanel's HTTP API, version 1 (docs/fillapanel.md): what NuVoxel Machines reads from a panel
  * and sends it. Everything the panel answers is untrusted and read through these schemas; a
- * field Spinnvill does not use is ignored, so a newer panel still reads.
+ * field NuVoxel Machines does not use is ignored, so a newer panel still reads.
  */
 export const FILLAPANEL_API = 1
 export const FILLAPANEL_HTTP_PORT = 80
-/** The largest firmware image Spinnvill sends a panel. */
+/** The largest firmware image NuVoxel Machines sends a panel. */
 export const FILLAPANEL_MAX_IMAGE_BYTES = 4 * 1024 * 1024
 /** The most log text one read returns; the panel holds 64 KB by default. */
 export const FILLAPANEL_MAX_LOG_BYTES = 512 * 1024
@@ -194,19 +194,19 @@ export const PanelJobToolSchema = z.strictObject({
 })
 export type PanelJobTool = z.infer<typeof PanelJobToolSchema>
 
-/** What Spinnvill tells a panel about the job it sends: its title and its tools. */
+/** What NuVoxel Machines tells a panel about the job it sends: its title and its tools. */
 export const PanelJobSchema = z.strictObject({
   title: Text(63).optional(),
   tools: z.array(PanelJobToolSchema).max(32),
 })
 export type PanelJob = z.infer<typeof PanelJobSchema>
 
-/** A panel as Spinnvill sees it: its information, or why it cannot be read. */
+/** A panel as NuVoxel Machines sees it: its information, or why it cannot be read. */
 export const PanelStatusSchema = z.strictObject({
   host: LocalIPv4Schema,
   info: PanelInfoSchema.nullable(),
   error: z.string().max(300).nullable(),
-  /** Whether Spinnvill keeps this panel's admin token; the token itself is never returned. */
+  /** Whether NuVoxel Machines keeps this panel's admin token; the token itself is never returned. */
   hasToken: z.boolean(),
 })
 export type PanelStatus = z.infer<typeof PanelStatusSchema>
@@ -273,7 +273,7 @@ export const fillaPanelMethods = {
     result: PanelActionResultSchema,
     timeoutMs: 10_000,
   },
-  /** Pairs this Spinnvill with the panel's remote gamepad: a new key, sent to the panel. */
+  /** Pairs this NuVoxel Machines with the panel's remote gamepad: a new key, sent to the panel. */
   "fillaPanel.linkGamepad": {
     params: z.strictObject(PanelTarget),
     result: PanelActionResultSchema,

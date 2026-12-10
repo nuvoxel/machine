@@ -305,7 +305,7 @@ await writeFile(
     ],
     {
       name: "Makera 3D Probe",
-      generator: "Spinnvill 3D probe (scripts/3d-probe.mjs)",
+      generator: "NuVoxel Machines 3D probe (scripts/3d-probe.mjs)",
       extras: {
         dimensions: "estimated from Makera's product photos",
         overallLengthMm: SHANK.top,

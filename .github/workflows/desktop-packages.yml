@@ -1,4 +1,4 @@
-name: Windows and Linux packages
+name: Desktop packages
 
 on:
   workflow_call:
@@ -8,13 +8,19 @@ permissions:
 
 jobs:
   package:
-    name: Package (${{ matrix.platform }} x64)
+    name: Package (${{ matrix.platform }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
+          # Without NuVoxel's own Developer ID certificate the Mac app is signed ad hoc and not
+          # notarized: macOS asks before it opens it the first time, and it cannot update itself.
+          - platform: mac
+            runner: macos-15
+            script: dist:mac
+            flags: -c.mac.identity=- -c.mac.notarize=false -c.mac.forceCodeSigning=false
           - platform: windows
             runner: windows-2025
             script: dist:win
@@ -43,16 +49,21 @@ jobs:
       - name: Build package for this repository
         env:
           BUILD_SCRIPT: ${{ matrix.script }}
+          FLAGS: ${{ matrix.flags }}
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: |
-          npm run "$BUILD_SCRIPT" -- --publish never \
+          # shellcheck disable=SC2086 # FLAGS is a list of options
+          npm run "$BUILD_SCRIPT" -- --publish never $FLAGS \
             -c.publish.owner="$GITHUB_REPOSITORY_OWNER" \
             -c.publish.repo="${GITHUB_REPOSITORY#*/}"
       - name: Collect package and update metadata
         id: files
         run: |
           mkdir -p packages-out
-          if [[ "$RUNNER_OS" == Windows ]]; then
-            cp release/Spinnvill-Setup-*.exe release/Spinnvill-Setup-*.exe.blockmap release/latest.yml packages-out/
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            cp release/*.dmg release/*.zip release/*.blockmap release/latest-mac.yml packages-out/
+          elif [[ "$RUNNER_OS" == Windows ]]; then
+            cp release/NuVoxel-Machines-Setup-*.exe release/NuVoxel-Machines-Setup-*.exe.blockmap release/latest.yml packages-out/
           else
             cp release/*.AppImage release/latest-linux.yml packages-out/
           fi
@@ -60,7 +71,7 @@ jobs:
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         id: upload
         with:
-          name: Spinnvill-${{ matrix.platform }}-x64-${{ steps.files.outputs.short-sha }}
+          name: NuVoxel-Machines-${{ matrix.platform }}-${{ steps.files.outputs.short-sha }}
           path: packages-out/*
           retention-days: 14
           if-no-files-found: error
@@ -69,5 +80,5 @@ jobs:
           PLATFORM: ${{ matrix.platform }}
           URL: ${{ steps.upload.outputs.artifact-url }}
         run: |
-          printf '### Download Spinnvill\n\n[Download the %s x64 package](%s)\n' \
+          printf '### Download NuVoxel Machines\n\n[Download the %s package](%s)\n' \
             "$PLATFORM" "$URL" >> "$GITHUB_STEP_SUMMARY"
