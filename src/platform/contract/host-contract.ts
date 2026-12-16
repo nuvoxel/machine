@@ -1,5 +1,5 @@
 import { historyMethods } from "./history"
-import { defineContract } from "@spinnvill/rpc"
+import { defineContract } from "@nuvoxel/rpc"
 import { z } from "zod"
 import {
   LinkedFileReadSchema,

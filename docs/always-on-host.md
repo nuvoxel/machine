@@ -11,28 +11,28 @@ Requires Node 22.18 or later and the repository's npm dependencies:
 ```sh
 npm ci
 npm run build:host
-# Set SPINNVILL_HOST_TOKEN to a newly generated access key of >=32 characters.
+# Set NUVOXEL_HOST_TOKEN to a newly generated access key of >=32 characters.
 # Keep it in a protected environment file, not in shell history or a project.
 npm run start:host
 ```
 
 | Environment variable | Purpose / default |
 |---|---|
-| `SPINNVILL_HOST_TOKEN` | Required access key; never returned by the API or printed by startup |
-| `SPINNVILL_HOST_BIND` | Listener address; defaults to `127.0.0.1` |
-| `SPINNVILL_HOST_PORT` | HTTP port; defaults to `3210` |
-| `SPINNVILL_HOST_DATA` | Persistent data directory; defaults to `./openspindle-data` |
-| `SPINNVILL_HOST_ORIGIN` | Public browser origin when served through a TLS proxy, e.g. `https://cnc.example` |
-| `SPINNVILL_MACHINE_HOST` | Optional explicitly configured IPv4 CNC/simulator address; connects once at startup |
-| `SPINNVILL_MACHINE_PORT` | CNC/simulator port; defaults to `2222` |
-| `SPINNVILL_USB_ID` | Explicit FTDI ID from the `usb` terminal command; one USB connection attempt at startup; mutually exclusive with the TCP address |
-| `SPINNVILL_CAMERA_HOST` | Optional local camera IPv4 when using USB |
-| `SPINNVILL_WEBCAM_DEVICE` | Optional local Linux USB webcam endpoint, e.g. `/dev/video0` or a `/dev/v4l/by-id/` path |
-| `SPINNVILL_FFMPEG` | Optional ffmpeg executable; defaults to `ffmpeg` on PATH |
+| `NUVOXEL_HOST_TOKEN` | Required access key; never returned by the API or printed by startup |
+| `NUVOXEL_HOST_BIND` | Listener address; defaults to `127.0.0.1` |
+| `NUVOXEL_HOST_PORT` | HTTP port; defaults to `3210` |
+| `NUVOXEL_HOST_DATA` | Persistent data directory; defaults to `./openspindle-data` |
+| `NUVOXEL_HOST_ORIGIN` | Public browser origin when served through a TLS proxy, e.g. `https://cnc.example` |
+| `NUVOXEL_MACHINE_HOST` | Optional explicitly configured IPv4 CNC/simulator address; connects once at startup |
+| `NUVOXEL_MACHINE_PORT` | CNC/simulator port; defaults to `2222` |
+| `NUVOXEL_USB_ID` | Explicit FTDI ID from the `usb` terminal command; one USB connection attempt at startup; mutually exclusive with the TCP address |
+| `NUVOXEL_CAMERA_HOST` | Optional local camera IPv4 when using USB |
+| `NUVOXEL_WEBCAM_DEVICE` | Optional local Linux USB webcam endpoint, e.g. `/dev/video0` or a `/dev/v4l/by-id/` path |
+| `NUVOXEL_FFMPEG` | Optional ffmpeg executable; defaults to `ffmpeg` on PATH |
 
 Open the host URL and enter the access key. The browser keeps the key in memory, not a URL, cookie, saved project or local storage. Use TLS through a same-origin reverse proxy for LAN access, or an SSH tunnel to the default loopback listener. There is no permissive CORS or password-in-query mode. All `/api/` routes require Bearer authentication. `/health` returns only `{status:"ok"}`. The host restricts cross-origin requests, upload size/concurrency and request rate. No API reads arbitrary host paths or executes shell commands.
 
-The sample `host/deploy/spinnvill-host.service` assumes an installed checkout in `/opt/spinnvill`, a dedicated `spinnvill` user, a mode-0600 `/etc/spinnvill-host.env` and writable `/var/lib/spinnvill`. Set `SPINNVILL_HOST_DATA=/var/lib/spinnvill`. It is a receiving/monitoring service: stdin commands require running interactively instead. Service restart recovers records as interrupted/unknown; it never resumes a job. A data-directory owner lock prevents two hosts sharing that state directory. Do not connect a second controller to the same CNC.
+The sample `host/deploy/nuvoxel-machines-host.service` assumes an installed checkout in `/opt/nuvoxel-machines`, a dedicated `nuvoxel-machines` user, a mode-0600 `/etc/nuvoxel-machines-host.env` and writable `/var/lib/nuvoxel-machines`. Set `NUVOXEL_HOST_DATA=/var/lib/nuvoxel-machines`. It is a receiving/monitoring service: stdin commands require running interactively instead. Service restart recovers records as interrupted/unknown; it never resumes a job. A data-directory owner lock prevents two hosts sharing that state directory. Do not connect a second controller to the same CNC.
 
 ## FreeCAD handoff
 
@@ -60,4 +60,4 @@ The host supports TCP and experimental [USB serial](usb-serial.md), using the sa
 
 Desktop and host builds, typechecking, lint and formatting must pass before review. Live FreeCAD round trips, browser GPU visuals, service recovery during a real run, camera timing and physical control require operator verification. No automated tests were added or run under the repository's current testing rule.
 
-Existing `OPENSPINDLE_*` environment variables remain accepted when the corresponding `SPINNVILL_*` setting is absent.
+Existing `OPENSPINDLE_*` environment variables remain accepted when the corresponding `NUVOXEL_*` setting is absent.

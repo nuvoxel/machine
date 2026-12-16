@@ -6,12 +6,14 @@ import {
 import type { LaserMaterial } from "@/domain/laser/laser-material"
 import { newId } from "@/domain/primitives"
 
-/** A laser material library file: `spinnvill-laser-materials`, version 1. */
-const FORMAT = "spinnvill-laser-materials"
+/** A laser material library file: `nuvoxel-machines-laser-materials`, version 1. */
+const FORMAT = "nuvoxel-machines-laser-materials"
+/** The format's name in files saved when the app was called Spinnvill. */
+const EARLIER_FORMAT = "spinnvill-laser-materials"
 const VERSION = 1
 
 const FileSchema = z.object({
-  format: z.literal(FORMAT),
+  format: z.enum([FORMAT, EARLIER_FORMAT]),
   version: z.int().positive(),
   materials: z.array(z.unknown()).max(LASER_MATERIAL_LIMIT),
 })
@@ -45,7 +47,7 @@ export function importLaserMaterials(text: string): LaserMaterialImport {
     throw new Error("This file is not a laser material library.")
   if (file.data.version > VERSION)
     throw new Error(
-      "This laser material library was saved by a newer version of Spinnvill."
+      "This laser material library was saved by a newer version of NuVoxel Machines."
     )
   return readLaserMaterials(file.data.materials)
 }

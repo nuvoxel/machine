@@ -18,7 +18,7 @@ The grid's placement, its anchors, its stock checks and **Fit grid** belong to t
 | Relative to          | Where the grid starts: the probe position, or one of the machine's stored anchors with X and Y from it (see below) |     |           | See below |
 | Review after probing | Pause after probing to review the measured height map                                                              |     |           | On        |
 
-The ranges are Spinnvill's limits, not a clearance check. NC words carry at most six decimals.
+The ranges are NuVoxel Machines' limits, not a clearance check. NC words carry at most six decimals.
 
 - **Probe position**: position the probe above the grid's lower-left corner before Run; the grid extends towards +X and +Y.
 - **A stored anchor**: the grid starts at one of the machine's [stored anchors](stored-anchors.md) plus **X** and **Y** from it (machine millimetres), as the work origin keeps its X and Y relative to one. As Makera Studio's probing does, the machine first rises to machine Z −3, the clearance Makera configures, then travels there with `G53`, then probes. X and Y are limited to ±10,000 mm, like stored anchors.
@@ -105,7 +105,7 @@ The firmware searches as far down for a grid point as it does for the grid's fir
 3. The grid runs. Its first touch starts H above the stock and every point searches at most that depth below the first touch. A point that finds nothing there ends the grid: the firmware prints "Probe failed to complete" and applies no compensation; with `M495` the Job tab records it as a fault and the operation's card shows the grid failed. A point that reads far below its neighbours is refused the same way rather than taken into the map.
 4. `M670 Z100` restores the configured search.
 
-`M670` changes only the search, which only grid probing (`G29` to `G32`) uses; the firmware's Z probe, 3D probing, and tool measurement search their own distances. It holds until the next `M670` or a restart, so a program stopped during the grid leaves the limit set; Spinnvill's next grid sets it again first, and Makera's own leveling from high above the stock then finds no stock until the machine restarts. A surface that drops further than the depth below the grid's first touch (a warped board more than 2 mm low, a grid off the stock's edge) fails the grid rather than being measured.
+`M670` changes only the search, which only grid probing (`G29` to `G32`) uses; the firmware's Z probe, 3D probing, and tool measurement search their own distances. It holds until the next `M670` or a restart, so a program stopped during the grid leaves the limit set; NuVoxel Machines' next grid sets it again first, and Makera's own leveling from high above the stock then finds no stock until the machine restarts. A surface that drops further than the depth below the grid's first touch (a warped board more than 2 mm low, a grid off the stock's edge) fails the grid rather than being measured.
 
 The firmware's first search still reaches the stock from where the probe starts, as far as 200 mm: with a conductive probe whose clip is off before the grid begins, it presses on there. `grid/conductive-clip` warns of that before Run.
 

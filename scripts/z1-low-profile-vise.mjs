@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Tessellates Spinnvill's STEP models of the Makera Z1 Low-Profile Vise with OpenCascade, then
+ * Tessellates NuVoxel Machines' STEP models of the Makera Z1 Low-Profile Vise with OpenCascade, then
  * writes the vise and its movable jaw models, each with stepped and with flat jaw plates:
  *
  *   node scripts/z1-low-profile-vise.mjs
  *
- * The STEP files are Spinnvill's own, made by scripts/models/z1-low-profile-vise.py (CadQuery),
+ * The STEP files are NuVoxel Machines' own, made by scripts/models/z1-low-profile-vise.py (CadQuery),
  * in millimetres, Z up, in the frames Z1LowProfileVise and Z1LowProfileViseJaw are measured in.
  * The GLBs are written by the app's own writer (src/formats/models/glb.ts) and name their
  * source, its SHA-256 and the conversion settings.
@@ -95,7 +95,7 @@ for (const model of MODELS) {
   const glb = writeGlb(mesh, {
     name: model.title,
     generator:
-      "Spinnvill vise (scripts/z1-low-profile-vise.mjs, occt-import-js)",
+      "NuVoxel Machines vise (scripts/z1-low-profile-vise.mjs, occt-import-js)",
     color: [0.62, 0.64, 0.66],
     extras: {
       source,

@@ -3,7 +3,7 @@ import { readFile, stat } from "node:fs/promises"
 import path from "node:path"
 import { dialog } from "electron"
 import type { BrowserWindow, OpenDialogOptions } from "electron"
-import { RpcError } from "@spinnvill/rpc"
+import { RpcError } from "@nuvoxel/rpc"
 import { z } from "zod"
 import {
   FILLAPANEL_HTTP_PORT,
@@ -228,7 +228,7 @@ export class FillaPanelService {
       ok: true,
       message: kept
         ? result.message
-        : `${result.message} It is kept until Spinnvill quits: this computer cannot encrypt it.`,
+        : `${result.message} It is kept until NuVoxel Machines quits: this computer cannot encrypt it.`,
     }
   }
 
@@ -293,8 +293,8 @@ export class FillaPanelService {
   }
 
   /**
-   * Pairs this Spinnvill with the panel's remote gamepad: a new key goes to the panel with the
-   * address it is to send to, and only once the panel accepts it does Spinnvill pair with it.
+   * Pairs this NuVoxel Machines with the panel's remote gamepad: a new key goes to the panel with the
+   * address it is to send to, and only once the panel accepts it does NuVoxel Machines pair with it.
    */
   async linkGamepad(host: string): Promise<PanelActionResult> {
     const { enabled, network, port } = this.remoteGamepad.settings

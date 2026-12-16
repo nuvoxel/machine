@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Spinnvill's model of the Makera Z1 Vacuum Bed, as two parts: the aluminium vacuum plate with its
+NuVoxel Machines' model of the Makera Z1 Vacuum Bed, as two parts: the aluminium vacuum plate with its
 side manifolds, which is screwed to the bed, and the MDF board that lies in it, whose top the
 stock is held on. Writes one STEP file for each beside this script; scripts/z1-vacuum-bed.mjs
 turns them into the bundled models:

@@ -1,6 +1,6 @@
 # FillaPanel
 
-A FillaPanel is a panel mounted on the machine that bridges it onto wired Ethernet: it serves the Makera protocol on TCP 2222 as a Z1 does and relays to the Z1 over USB (or the Z1's Wi-Fi), so Spinnvill connects to it as to a machine. It can also hold a Bluetooth gamepad that drives the Jog card ([remote gamepad](remote-gamepad.md)). Spinnvill talks to the panel's own HTTP API for its information and settings; nothing in this page sends anything to the machine.
+A FillaPanel is a panel mounted on the machine that bridges it onto wired Ethernet: it serves the Makera protocol on TCP 2222 as a Z1 does and relays to the Z1 over USB (or the Z1's Wi-Fi), so NuVoxel Machines connects to it as to a machine. It can also hold a Bluetooth gamepad that drives the Jog card ([remote gamepad](remote-gamepad.md)). NuVoxel Machines talks to the panel's own HTTP API for its information and settings; nothing in this page sends anything to the machine.
 
 ## Finding it
 
@@ -10,22 +10,22 @@ The connection remembers the route (`ConnectedDevice.bridge`): the Device tab, t
 
 ### Choosing the route
 
-When Spinnvill connects on its own (at launch, to the machine it last connected to, and after a connection drops), it prefers the panel. The machine process (`MachineController.chooseRoute`, with `electron/machine/bridge-routes.ts`) listens for announcements, and when one for the same machine name comes from a panel it reads the panel's `GET /info` (no token): when `machine.attached` is true, `machine.name` is that machine and `machine.pair` is not `mismatch`, it connects **via FillaPanel**; otherwise over the machine's own Wi-Fi address.
+When NuVoxel Machines connects on its own (at launch, to the machine it last connected to, and after a connection drops), it prefers the panel. The machine process (`MachineController.chooseRoute`, with `electron/machine/bridge-routes.ts`) listens for announcements, and when one for the same machine name comes from a panel it reads the panel's `GET /info` (no token): when `machine.attached` is true, `machine.name` is that machine and `machine.pair` is not `mismatch`, it connects **via FillaPanel**; otherwise over the machine's own Wi-Fi address.
 
 The route changes only while nothing works, and only on a reconnection: never while this app's job is active (running, paused or waiting at a tool change), and never unless the machine last reported Idle (or was not connected), no announcement for it says another state, and the panel's `idle` gate says idle. Otherwise the connection stays on the route it had and changes, if it should, at the next idle reconnection. Reading the panel and the announcements sends nothing to the machine.
 
-If the panel does not answer, its route fails to connect, or it drops while idle, Spinnvill connects over the machine's own Wi-Fi and the Device tab and the FillaPanel card show **Panel not answering — connected over Wi-Fi**; a panel attached to another machine shows **Panel is not attached to <name> — connected over Wi-Fi**. The next automatic connection tries the panel again.
+If the panel does not answer, its route fails to connect, or it drops while idle, NuVoxel Machines connects over the machine's own Wi-Fi and the Device tab and the FillaPanel card show **Panel not answering — connected over Wi-Fi**; a panel attached to another machine shows **Panel is not attached to <name> — connected over Wi-Fi**. The next automatic connection tries the panel again.
 
-**Connect through the FillaPanel when available** (on the FillaPanel card, per machine name, on by default, kept in `bridge-routes.json` in the app's data folder) turns this off: Spinnvill's own connections then go to the machine's Wi-Fi address. A route chosen in **Connect device** wins for that session: reconnections keep it until you disconnect or connect again. A Reset's reconnection always keeps its route.
+**Connect through the FillaPanel when available** (on the FillaPanel card, per machine name, on by default, kept in `bridge-routes.json` in the app's data folder) turns this off: NuVoxel Machines' own connections then go to the machine's Wi-Fi address. A route chosen in **Connect device** wins for that session: reconnections keep it until you disconnect or connect again. A Reset's reconnection always keeps its route.
 
 ## FillaPanel card
 
 The Device tab shows a **FillaPanel** card while the connected machine has a panel: the one the connection goes through, or one announcing itself for the same machine while the connection goes to the machine's own address. It reads the panel every 3 seconds and shows:
 
 - its ID, firmware version, uptime and the route the connection takes, and beside its version a small drawing of its LED ring, animated as the ring is;
-- the machine attached to it, its model, its link (USB or the network) and its own Wi-Fi address; a warning when the panel is attached to a machine other than the one it is paired with, or other than the one Spinnvill is connected to, or to none;
+- the machine attached to it, its model, its link (USB or the network) and its own Wi-Fi address; a warning when the panel is attached to a machine other than the one it is paired with, or other than the one NuVoxel Machines is connected to, or to none;
 - its Ethernet and Wi-Fi addresses and Wi-Fi signal;
-- its gamepad: paired pad, connected or not, battery, and whether it drives this Spinnvill, sends elsewhere, or is not linked;
+- its gamepad: paired pad, connected or not, battery, and whether it drives this NuVoxel Machines, sends elsewhere, or is not linked;
 - a firmware update or restart in progress.
 
 A panel's admin token is optional, as the Z1 asks nothing of anyone on its network. A panel without one (`adminConfigured: false`) takes every change without a token, and the card sends none. A panel with one takes changes only with it: the card asks for it once, checks it against the panel, then keeps it encrypted per panel ID (`fillapanel-tokens` in the app's data folder) and never logs or shows it. **Screen** and **Log** never need it. Every change is a button the user presses:
@@ -34,7 +34,7 @@ A panel's admin token is optional, as the Z1 asks nothing of anyone on its netwo
 - **Restart panel**, after a confirmation; a connection through the panel ends, the machine is not touched;
 - **Update firmware…** sends a chosen `.bin` image (an ESP32 application image, at most 4 MB, the panel's update slot); like Wi-Fi… and Restart panel it is disabled, with the panel's reason, while `/info` says the machine is not idle, and the panel refuses it then too;
 - **Pair gamepad** opens the panel's Bluetooth pairing; **Forget gamepad** forgets its pad;
-- **Link to this Spinnvill** pairs the panel's remote gamepad with this Spinnvill ([remote gamepad](remote-gamepad.md#settings-and-pairing)); it needs Settings › Remote gamepad on and listening on the local network;
+- **Link to this NuVoxel Machines** pairs the panel's remote gamepad with this NuVoxel Machines ([remote gamepad](remote-gamepad.md#settings-and-pairing)); it needs Settings › Remote gamepad on and listening on the local network;
 - **Forget token**, for a panel with one.
 
 Two views need nothing and change nothing:
@@ -46,7 +46,7 @@ The panel decides. Wi-Fi, restart and firmware update wait for its idle gate, an
 
 ## Panel API, version 1
 
-What Spinnvill relies on, as the panel firmware builds it (its own reference, with the panel's extensions, is FILLA-PANEL.md §12 in the Filla IQ repository; change both together). Plain HTTP on port 80, paths under `http://<panel>/api/v1`, JSON answers unless said otherwise. The admin token (16–64 printable ASCII characters without spaces, set on the panel) is optional: with none set every call is accepted without `Authorization`, and `/info` says `adminConfigured: false`; with one set, calls that change anything need `Authorization: Bearer <admin token>`, and a wrong one is refused after 500 ms. Spinnvill ignores fields it does not know, so a later panel can add some.
+What NuVoxel Machines relies on, as the panel firmware builds it (its own reference, with the panel's extensions, is FILLA-PANEL.md §12 in the Filla IQ repository; change both together). Plain HTTP on port 80, paths under `http://<panel>/api/v1`, JSON answers unless said otherwise. The admin token (16–64 printable ASCII characters without spaces, set on the panel) is optional: with none set every call is accepted without `Authorization`, and `/info` says `adminConfigured: false`; with one set, calls that change anything need `Authorization: Bearer <admin token>`, and a wrong one is refused after 500 ms. NuVoxel Machines ignores fields it does not know, so a later panel can add some.
 
 A refusal is any non-2xx status with:
 
@@ -58,15 +58,15 @@ A refusal is any non-2xx status with:
 }
 ```
 
-`error` is one of `unauthorized` (401), `busy` (409: the idle gate, an update or restart in progress, or no machine), `invalid` (400/411), `unsupported` (404/405/501), `failed` (500). `detail` is a stable finer code (`machine_running`, `bad_size`, `gamepad_unsupported`…), which Spinnvill reads but does not show. `reason` is shown to the user as written (at most 200 characters). A success may carry `{ "message": "…" }` (at most 300 characters), also shown.
+`error` is one of `unauthorized` (401), `busy` (409: the idle gate, an update or restart in progress, or no machine), `invalid` (400/411), `unsupported` (404/405/501), `failed` (500). `detail` is a stable finer code (`machine_running`, `bad_size`, `gamepad_unsupported`…), which NuVoxel Machines reads but does not show. `reason` is shown to the user as written (at most 200 characters). A success may carry `{ "message": "…" }` (at most 300 characters), also shown.
 
 ### `GET /log` — never a token
 
-The panel's recent log (64 KB by default) as plain text, the lines its serial console prints. `?since=N` returns only text after byte offset N. Headers: `X-Log-Next`, the N for the next call, and `X-Log-First`, the oldest offset still held; `since` below `X-Log-First` means text was overwritten. Spinnvill reads at most 512 KB per answer.
+The panel's recent log (64 KB by default) as plain text, the lines its serial console prints. `?since=N` returns only text after byte offset N. Headers: `X-Log-Next`, the N for the next call, and `X-Log-First`, the oldest offset still held; `since` below `X-Log-First` means text was overwritten. NuVoxel Machines reads at most 512 KB per answer.
 
 ### `GET /screen` — never a token
 
-What the display shows now: a 24-bit BMP (`image/bmp`, 800 × 480 landscape as a person facing the panel sees it, about 1.15 MB), with `X-Screen-Seq` counting captures. Rendering it takes the panel's display lock for tens of milliseconds, so Spinnvill reads it no faster than every 2 seconds, one read at a time, and refuses an answer that is not a BMP or is over 2 MB.
+What the display shows now: a 24-bit BMP (`image/bmp`, 800 × 480 landscape as a person facing the panel sees it, about 1.15 MB), with `X-Screen-Seq` counting captures. Rendering it takes the panel's display lock for tens of milliseconds, so NuVoxel Machines reads it no faster than every 2 seconds, one read at a time, and refuses an answer that is not a BMP or is over 2 MB.
 
 ### `GET /info` — no token
 
@@ -144,15 +144,15 @@ What the display shows now: a 24-bit BMP (`image/bmp`, 800 × 480 landscape as a
 | `system.state`                   | `normal`, `updating`, `update-pending`, `restarting`; `progress` 0–100 or −1                                                                            |
 | `idle`                           | whether the panel will restart or change its network now, and if not why                                                                                |
 | `gamepad.paired`                 | the pad paired over Bluetooth, or `null`; `name` up to 64, `address` up to 32 characters                                                                |
-| `gamepad.spinnvill`              | where the panel sends its pad ([remote gamepad](remote-gamepad.md)), whether a session is open and whether the last ack said armed; `null` when not set |
+| `gamepad.nuvoxel-machines`              | where the panel sends its pad ([remote gamepad](remote-gamepad.md)), whether a session is open and whether the last ack said armed; `null` when not set |
 
 `halo` is what the LED ring shows now, so a client can draw it alike, as the panel renders it on a 25 ms tick: `off` dark; `solid` every LED `color`; `breathe` the ring in `color` at level 0.15 + 0.85 · ½(1 − cos(2πt / 2.5 s)); `chase` a comet in `color` whose head moves one LED per 50 ms (1.2 s a lap) with a 6-LED tail weighted (6 − d) / 6; `blink` `color` 250 ms on, 250 ms off; `split` LEDs 0–11 `color` (the bit to load), 12–23 `color2` (the bit coming out). `brightness` scales it (0–100). Where LED 0 sits on the ring is not confirmed yet.
 
-The pairing key is never in `/info`; nor is any secret. The panel adds fields of its own (`panel`, `bridge`, `fillaiq`, `machine.firmware`…), which Spinnvill ignores.
+The pairing key is never in `/info`; nor is any secret. The panel adds fields of its own (`panel`, `bridge`, `fillaiq`, `machine.firmware`…), which NuVoxel Machines ignores.
 
 ### `GET /auth` — token
 
-200 when the token is the panel's, 401 otherwise. Spinnvill checks a token with it before keeping it.
+200 when the token is the panel's, 401 otherwise. NuVoxel Machines checks a token with it before keeping it.
 
 ### `POST /wifi` — token, idle gate
 
@@ -214,4 +214,4 @@ What the job is called and what its tool numbers are, as the panel shows them: t
 
 ### Panel extensions
 
-The panel also serves `GET /wifi` (the `network.wifi` object), `POST /machine/pair` (`{"action": "accept" | "forget"}`, or `{"name", "wifiIp"}` to set the attached machine by hand) and `POST /hostname` (`{"hostname": "shop-z1"}`, or `null` to derive it again). Spinnvill does not use them yet.
+The panel also serves `GET /wifi` (the `network.wifi` object), `POST /machine/pair` (`{"action": "accept" | "forget"}`, or `{"name", "wifiIp"}` to set the attached machine by hand) and `POST /hostname` (`{"hostname": "shop-z1"}`, or `null` to derive it again). NuVoxel Machines does not use them yet.

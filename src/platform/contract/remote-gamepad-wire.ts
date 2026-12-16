@@ -2,7 +2,7 @@ import { z } from "zod"
 
 /**
  * The remote gamepad wire protocol, version 1 (docs/remote-gamepad.md): UDP datagrams between a
- * panel that holds a gamepad (a FillaPanel) and Spinnvill's main process. Each datagram is the
+ * panel that holds a gamepad (a FillaPanel) and NuVoxel Machines' main process. Each datagram is the
  * HMAC-SHA256 of its body under the pairing key, as 64 lowercase hex characters, followed by
  * the body: one JSON object. Zod only, so the main process and the dev tool share it.
  */
@@ -70,7 +70,7 @@ export const PanelStateSchema = z.strictObject({
   type: z.literal("state"),
   panel: PanelIdSchema,
   boot: NonceSchema,
-  /** The session of Spinnvill's last welcome. */
+  /** The session of NuVoxel Machines' last welcome. */
   session: NonceSchema,
   /** Increases by one per state in a session, from 1. */
   seq: z
@@ -109,19 +109,19 @@ export const PanelMessageSchema = z.discriminatedUnion("type", [
 ])
 export type PanelMessage = z.infer<typeof PanelMessageSchema>
 
-export const SpinnvillWelcomeSchema = z.strictObject({
+export const AppWelcomeSchema = z.strictObject({
   v: z.literal(REMOTE_GAMEPAD_PROTOCOL),
   type: z.literal("welcome"),
   panel: PanelIdSchema,
   boot: NonceSchema,
   session: NonceSchema,
   t: TimeSchema,
-  /** How often to send states, and when Spinnvill takes the pad as gone. */
+  /** How often to send states, and when NuVoxel Machines takes the pad as gone. */
   periodMs: z.int().positive(),
   staleMs: z.int().positive(),
 })
 
-export const SpinnvillAckSchema = z.strictObject({
+export const AppAckSchema = z.strictObject({
   v: z.literal(REMOTE_GAMEPAD_PROTOCOL),
   type: z.literal("ack"),
   panel: PanelIdSchema,
@@ -131,13 +131,13 @@ export const SpinnvillAckSchema = z.strictObject({
     .int()
     .min(0)
     .max(2 ** 32 - 1),
-  /** Whether Spinnvill's Jog card has this pad armed. */
+  /** Whether NuVoxel Machines' Jog card has this pad armed. */
   armed: z.boolean(),
   t: TimeSchema,
 })
 
-/** A state for a session Spinnvill no longer has: send hello again. */
-export const SpinnvillRehelloSchema = z.strictObject({
+/** A state for a session NuVoxel Machines no longer has: send hello again. */
+export const AppRehelloSchema = z.strictObject({
   v: z.literal(REMOTE_GAMEPAD_PROTOCOL),
   type: z.literal("rehello"),
   panel: PanelIdSchema,
@@ -145,9 +145,9 @@ export const SpinnvillRehelloSchema = z.strictObject({
   t: TimeSchema,
 })
 
-export const SpinnvillMessageSchema = z.discriminatedUnion("type", [
-  SpinnvillWelcomeSchema,
-  SpinnvillAckSchema,
-  SpinnvillRehelloSchema,
+export const AppMessageSchema = z.discriminatedUnion("type", [
+  AppWelcomeSchema,
+  AppAckSchema,
+  AppRehelloSchema,
 ])
-export type SpinnvillMessage = z.infer<typeof SpinnvillMessageSchema>
+export type AppMessage = z.infer<typeof AppMessageSchema>

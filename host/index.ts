@@ -40,7 +40,7 @@ const data = resolve(hostEnvironment("HOST_DATA") ?? "./openspindle-data")
 const token = hostEnvironment("HOST_TOKEN")
 if (!token || token.length < 32)
   throw new Error(
-    "Set SPINNVILL_HOST_TOKEN to an access key of at least 32 characters."
+    "Set NUVOXEL_HOST_TOKEN to an access key of at least 32 characters."
   )
 const expectedKey = createHash("sha256").update(token).digest()
 const web = fileURLToPath(new URL("./web", import.meta.url))
@@ -71,7 +71,7 @@ try {
     else throw reason
   }
   if (!stale)
-    throw new Error("Another Spinnvill host owns this data directory.")
+    throw new Error("Another NuVoxel Machines host owns this data directory.")
   await rm(lockPath)
   lock = await open(lockPath, "wx")
 }
@@ -87,7 +87,7 @@ process.on("exit", () => {
 })
 if (hostEnvironment("USB_ID") && hostEnvironment("MACHINE_HOST"))
   throw new Error(
-    "Configure either SPINNVILL_USB_ID or SPINNVILL_MACHINE_HOST, never both."
+    "Configure either NUVOXEL_USB_ID or NUVOXEL_MACHINE_HOST, never both."
   )
 if (hostEnvironment("USB_ID")?.startsWith("usb-path:"))
   throw new Error(
@@ -536,7 +536,7 @@ server.requestTimeout = 120000
 server.headersTimeout = 10000
 server.listen(port, bind, () =>
   process.stdout.write(
-    `Spinnvill monitor listening on ${bind}:${port}. Commands: status, discover, usb, connect-usb <id> [camera-IPv4], disconnect, connect <IPv4> <port>, run <inbox-id> <package-sha256>, stop, pause, resume. Browser access is monitor-only.\n`
+    `NuVoxel Machines monitor listening on ${bind}:${port}. Commands: status, discover, usb, connect-usb <id> [camera-IPv4], disconnect, connect <IPv4> <port>, run <inbox-id> <package-sha256>, stop, pause, resume. Browser access is monitor-only.\n`
   )
 )
 const terminal = createInterface({

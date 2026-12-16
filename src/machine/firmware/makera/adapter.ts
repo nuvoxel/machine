@@ -111,7 +111,7 @@ const FORGET_TOOL = command("M493.2 T-1")
 
 const makeraJob: JobProtocol = {
   // Where Makera Studio keeps the programs it runs.
-  path: (id) => `/sd/gcodes/spinnvill-${id}.nc`,
+  path: (id) => `/sd/gcodes/nuvoxel-${id}.nc`,
   homedQuery: command("G28.6"),
   homed: parseHomedReport,
   assistPlan,

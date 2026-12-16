@@ -6,7 +6,8 @@ import { dowelHolesIssue, dowelHolesNc, stockWorkZ } from "./dowel-holes"
 import type { OperationKind } from "./kinds"
 
 /** What pins already standing contribute to the program: a note, and no move. */
-const INSTALLED_NC = "(Spinnvill dowel pins: already installed, nothing to cut)"
+const INSTALLED_NC =
+  "(NuVoxel Machines dowel pins: already installed, nothing to cut)"
 
 /**
  * Dowel holes: NC generated from its parameters, the plate's stock and spoilboard and the

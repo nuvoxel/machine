@@ -15,14 +15,17 @@ import type { PlateUpgrade } from "./upgrade/plate"
 
 /** Setup and editable operations embedded as leading comments of an exported NC file. */
 const MAX_ENVELOPE_BYTES = 32 * 1024 * 1024
+/** The comments' name, and the one exports wrote when the app was called Spinnvill. */
+const NAME = ";@NUVOXEL|"
+const EARLIER_NAME = ";@SPINNVILL|"
 const BEGIN =
-  /^;@SPINNVILL\|BEGIN\|v=(\d+)\|encoding=base64-json\|bytes=(\d+)\|checksum=([a-f0-9]{8})$/
-const DATA = ";@SPINNVILL|DATA|"
-const END = ";@SPINNVILL|END"
+  /^;@(?:NUVOXEL|SPINNVILL)\|BEGIN\|v=(\d+)\|encoding=base64-json\|bytes=(\d+)\|checksum=([a-f0-9]{8})$/
+const DATA = `${NAME}DATA|`
+const END = `${NAME}END`
 
 /** Whether NC text begins as an exported plate does, with its setup in leading comments. */
 export const carriesPlate = (source: string) =>
-  source.startsWith(";@SPINNVILL|")
+  source.startsWith(NAME) || source.startsWith(EARLIER_NAME)
 
 /**
  * The envelope version exports write.
@@ -103,7 +106,9 @@ export function readEnvelope(source: string): EnvelopeRead {
   )
   const match = BEGIN.exec(header)
   if (!match || Number(match[2]) > MAX_ENVELOPE_BYTES)
-    throw new Error("Unsupported or invalid Spinnvill setup definition.")
+    throw new Error("Unsupported or invalid NuVoxel Machines setup definition.")
+  const name = source.startsWith(NAME) ? NAME : EARLIER_NAME
+  const data = `${name}DATA|`
   let cursor = firstEnd + 1
   let encoded = ""
   let complete = false
@@ -114,20 +119,21 @@ export function readEnvelope(source: string): EnvelopeRead {
       .slice(cursor, end < 0 ? undefined : end)
       .replace(/\r$/, "")
     cursor = end < 0 ? source.length : end + 1
-    if (line === END) {
+    if (line === `${name}END`) {
       complete = true
       break
     }
     if (
-      !line.startsWith(DATA) ||
-      !/^[A-Za-z0-9+/=]{1,120}$/.test(line.slice(DATA.length))
+      !line.startsWith(data) ||
+      !/^[A-Za-z0-9+/=]{1,120}$/.test(line.slice(data.length))
     )
-      throw new Error("Invalid Spinnvill setup data.")
-    encoded += line.slice(DATA.length)
+      throw new Error("Invalid NuVoxel Machines setup data.")
+    encoded += line.slice(data.length)
     if (encoded.length > Math.ceil(MAX_ENVELOPE_BYTES / 3) * 4)
-      throw new Error("Spinnvill setup data exceeds its limit.")
+      throw new Error("NuVoxel Machines setup data exceeds its limit.")
   }
-  if (!complete) throw new Error("Incomplete Spinnvill setup definition.")
+  if (!complete)
+    throw new Error("Incomplete NuVoxel Machines setup definition.")
   let payload: unknown
   try {
     payload = decodeBase64Json({
@@ -136,7 +142,7 @@ export function readEnvelope(source: string): EnvelopeRead {
       checksum: match[3],
     })
   } catch {
-    throw new Error("Spinnvill setup data is corrupted.")
+    throw new Error("NuVoxel Machines setup data is corrupted.")
   }
   return { version: Number(match[1]), payload, body: source.slice(cursor) }
 }
@@ -154,7 +160,7 @@ export function writeEnvelope(
   )
   const newline = body.includes("\r\n") ? "\r\n" : "\n"
   const lines = [
-    `;@SPINNVILL|BEGIN|v=${version}|encoding=base64-json|bytes=${encoded.bytes}|checksum=${encoded.checksum}`,
+    `${NAME}BEGIN|v=${version}|encoding=base64-json|bytes=${encoded.bytes}|checksum=${encoded.checksum}`,
   ]
   for (let offset = 0; offset < encoded.base64.length; offset += 120)
     lines.push(`${DATA}${encoded.base64.slice(offset, offset + 120)}`)

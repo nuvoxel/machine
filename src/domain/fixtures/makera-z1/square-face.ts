@@ -11,7 +11,7 @@ import { CLEARANCE_Z } from "./wired-probe/travel"
 /*
  * Squaring the stock on the Z1's 4th axis. A has no home of its own, so the stock's faces can be
  * at any angle when it is seated in the chuck: the machine's Z probe touches its top across the
- * axis, Spinnvill works out how far the face leans, turns A to level it, and touches again until
+ * axis, NuVoxel Machines works out how far the face leans, turns A to level it, and touches again until
  * the face is level. Then the 4th axis probe sets work Z0 on the axis, and A0 is the level face.
  */
 

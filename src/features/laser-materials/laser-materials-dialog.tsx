@@ -128,7 +128,7 @@ export function LaserMaterialsDialog({ onClose }: { onClose: () => void }) {
     mutationFn: () =>
       host.files.save({
         kind: "laserMaterials",
-        suggestedName: `spinnvill-laser-materials-${new Date().toISOString().slice(0, 10)}.json`,
+        suggestedName: `nuvoxel-machines-laser-materials-${new Date().toISOString().slice(0, 10)}.json`,
         contents: exportLaserMaterials(materials),
       }),
     onSuccess: (result) => {

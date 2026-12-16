@@ -532,7 +532,7 @@ export function facingNc(
   const safe = raster.safe
   const layers = Math.ceil(p.removal / p.stepdown)
   const lines = [
-    "(Spinnvill facing - review setup before Run)",
+    "(NuVoxel Machines facing - review setup before Run)",
     "G21 G90 G17 G94",
     `T${tool} M6`,
     ...approach,

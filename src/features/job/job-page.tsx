@@ -243,7 +243,7 @@ function ProgramPanel({
   requestedLine: number | null
 }) {
   const layout = useDefaultLayout({
-    id: "spinnvill-job-program",
+    id: "nuvoxel-machines-job-program",
     panelIds: ["job-code", "job-console"],
     onlySaveAfterUserInteractions: true,
   })
@@ -354,7 +354,7 @@ export function JobPage({
   const timeline = useJobTimeline(subject, followTarget(view))
   const prediction = useCutPrediction(subject)
   const layout = useDefaultLayout({
-    id: "spinnvill-job",
+    id: "nuvoxel-machines-job",
     panelIds: ["job-panel", "job-viewer", "job-program"],
     onlySaveAfterUserInteractions: true,
   })

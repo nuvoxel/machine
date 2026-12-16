@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process"
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { Menu, Notification, app, dialog, net, shell } from "electron"
@@ -46,6 +47,20 @@ async function fetchReleaseFile(url: string): Promise<Uint8Array | null> {
   return new Uint8Array(await response.arrayBuffer())
 }
 
+/**
+ * Whether this app can install an update it downloads. Squirrel.Mac installs only an update
+ * signed with the same Developer ID certificate as the running app, so a Mac app signed ad hoc,
+ * as NuVoxel's are until they have a Developer ID, sends the user to the release page instead.
+ */
+function installsUpdates(): boolean {
+  if (process.platform !== "darwin") return true
+  const bundle = path.resolve(process.execPath, "../../..")
+  const result = spawnSync("codesign", ["-dv", "--verbose=2", bundle], {
+    encoding: "utf8",
+  })
+  return result.stderr.includes("Authority=Developer ID Application")
+}
+
 interface Found {
   info: UpdateInfo
   trust: ReleaseTrust
@@ -73,6 +88,7 @@ interface Found {
 export class AppUpdates {
   readonly enabled = app.isPackaged && existsSync(feedFile())
   private readonly repository = releaseRepository()
+  private installs: boolean | undefined
   /** An unsigned update waiting for the user's agreement before it downloads. */
   private found: Found | null = null
   /** The update being downloaded, and how far it is trusted. */
@@ -187,6 +203,11 @@ export class AppUpdates {
           ? this.found
           : { info, trust: await this.trustOf(info) }
       log.info(`Update ${info.version}: ${describeTrust(found.trust)}`)
+      this.installs ??= installsUpdates()
+      if (!this.installs && found.trust.status !== "mismatch") {
+        await this.offerDownload(found, fromMenu)
+        return true
+      }
       switch (found.trust.status) {
         case "official":
           this.found = null
@@ -281,6 +302,37 @@ export class AppUpdates {
     if (response !== 0) return
     this.found = null
     this.download(found, true)
+  }
+
+  /** An update this app cannot install itself: offer its release page, once per version unless asked. */
+  private async offerDownload(found: Found, fromMenu: boolean) {
+    const { version } = found.info
+    const page = this.releasePage(version)
+    if (!page || (!fromMenu && this.announced.has(version))) return
+    this.announced.add(version)
+    const open = async () => {
+      const response = await this.inform({
+        message: `${this.name} ${version} is available.`,
+        detail: [
+          found.trust.status === "official"
+            ? "Official NuVoxel release."
+            : "Not signed by NuVoxel.",
+          `This copy of ${this.name} cannot install it itself: download it from the release page and replace the app in Applications.`,
+        ].join("\n\n"),
+        buttons: ["Download", "Later"],
+        defaultId: 0,
+        cancelId: 1,
+      })
+      if (response === 0) void shell.openExternal(page)
+    }
+    if (fromMenu) return open()
+    if (!Notification.isSupported()) return
+    this.notification = new Notification({
+      title: `${this.name} ${version} is available`,
+      body: "Click to download it.",
+    })
+    this.notification.on("click", () => void open())
+    this.notification.show()
   }
 
   /** A background check found an unsigned update: say so once, without downloading it. */

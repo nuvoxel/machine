@@ -611,7 +611,7 @@ const sameTools = (a: HeldTools, b: HeldTools) =>
 /** How a plate's program is to be run. */
 export type CompileOptions = {
   /**
-   * The program is exported, to run outside Spinnvill's job engine: without its tool reset, so
+   * The program is exported, to run outside NuVoxel Machines' job engine: without its tool reset, so
    * nothing is left out that only the reset makes redundant (`ToolChange.job`). Otherwise it is
    * the program Run sends and the Job tab follows.
    */

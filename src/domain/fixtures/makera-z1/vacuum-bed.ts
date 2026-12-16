@@ -7,7 +7,7 @@ import { Fixture } from "../fixture"
 import { MACHINED_ALUMINIUM } from "./aluminium"
 
 /*
- * Spinnvill's model of Makera's Z1 Vacuum Bed (scripts/models/z1-vacuum-bed.py, where its
+ * NuVoxel Machines' model of Makera's Z1 Vacuum Bed (scripts/models/z1-vacuum-bed.py, where its
  * dimensions are listed). Makera publishes none: they were measured from a vacuum bed, and its
  * screws are in the bed's own holes, so it is placed by them.
  */

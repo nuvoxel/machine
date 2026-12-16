@@ -1,5 +1,5 @@
-import { RpcError } from "@spinnvill/rpc"
-import type { RpcErrorCode } from "@spinnvill/rpc"
+import { RpcError } from "@nuvoxel/rpc"
+import type { RpcErrorCode } from "@nuvoxel/rpc"
 import { MachineError } from "../../src/machine/core/errors.ts"
 import type { MachineErrorCode } from "../../src/machine/core/errors.ts"
 

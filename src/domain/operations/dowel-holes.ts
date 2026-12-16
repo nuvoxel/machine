@@ -408,7 +408,7 @@ export function dowelHolesNc(
   const retract = top + PECK_RETRACT
   const radius = Math.max(0, (p.holeDiameter - cutter) / 2)
   const lines = [
-    "(Spinnvill dowel holes - check the stock's size and the holes on it before Run)",
+    "(NuVoxel Machines dowel holes - check the stock's size and the holes on it before Run)",
     "G21 G90 G17 G94",
     `T${tool} M6`,
     ...approach,

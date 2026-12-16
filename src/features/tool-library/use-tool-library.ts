@@ -177,7 +177,7 @@ export function useToolLibrary({
     mutationFn: async (library: readonly Tool[]) =>
       host.files.save({
         kind: "toolLibrary",
-        suggestedName: `spinnvill-tool-library-${new Date().toISOString().slice(0, 10)}.zip`,
+        suggestedName: `nuvoxel-machines-tool-library-${new Date().toISOString().slice(0, 10)}.zip`,
         contents: exportToolLibrary(library),
       }),
   })

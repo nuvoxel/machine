@@ -1,0 +1,22 @@
+[Unit]
+Description=NuVoxel Machines CNC monitor host
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nuvoxel-machines
+EnvironmentFile=/etc/nuvoxel-machines-host.env
+ExecStart=/usr/bin/node /opt/nuvoxel-machines/dist-host/index.js
+Restart=on-failure
+RestartSec=5
+User=nuvoxel-machines
+Group=nuvoxel-machines
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nuvoxel-machines
+
+[Install]
+WantedBy=multi-user.target

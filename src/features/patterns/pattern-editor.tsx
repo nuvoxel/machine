@@ -234,7 +234,7 @@ export function PatternEditor({ initial, onApply, libraryCutting }: Props) {
             onClick={() => {
               if (output)
                 download(
-                  "spinnvill-pattern.gcode",
+                  "nuvoxel-machines-pattern.gcode",
                   output.generated.gcode,
                   "text/plain"
                 )
@@ -275,7 +275,7 @@ export function PatternEditor({ initial, onApply, libraryCutting }: Props) {
               onClick={() => {
                 if (output) {
                   download(
-                    "spinnvill-pattern.json",
+                    "nuvoxel-machines-pattern.json",
                     JSON.stringify(document, null, 2) + "\n",
                     "application/json"
                   )
@@ -586,7 +586,7 @@ export function PatternEditor({ initial, onApply, libraryCutting }: Props) {
           </div>
           <p className="shrink-0 text-xs text-muted-foreground">
             Recheck work origin, safe Z, V-bit width, fixtures and toolsetter in
-            Spinnvill before machining.
+            NuVoxel Machines before machining.
           </p>
         </div>
       </div>

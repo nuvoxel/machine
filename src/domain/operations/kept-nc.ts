@@ -55,7 +55,7 @@ export const fileKind: OperationKind<"file"> = {
         plate.operations.length === 1 &&
         (isAnchorMeasurementNc(nc, kit) ||
           (!!kit.zProbing &&
-            (/^;@SPINNVILL_(Z|MOVE|POINT_Z)_PLAN /m.test(nc) ||
+            (/^;@(?:OPENSPINDLE|SPINNVILL)_(Z|MOVE|POINT_Z)_PLAN /m.test(nc) ||
               plate.tools.some(
                 (tool) =>
                   tool.number !== null &&

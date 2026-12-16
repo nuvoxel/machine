@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { RpcError } from "@spinnvill/rpc"
+import { RpcError } from "@nuvoxel/rpc"
 import {
   useWorkspace,
   useWorkspaceStore,

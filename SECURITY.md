@@ -1,6 +1,6 @@
 # Security
 
-Spinnvill drives a CNC machine, runs local conversion tools and updates itself, so a vulnerability in it can do real harm. Report one privately, not in a public issue.
+NuVoxel Machines drives a CNC machine, runs local conversion tools and updates itself, so a vulnerability in it can do real harm. Report one privately, not in a public issue.
 
 ## Reporting a vulnerability
 
@@ -10,7 +10,7 @@ Worth reporting, for example:
 
 - Anything that moves the machine, changes its settings or runs a program without the user's explicit action.
 - A project, NC, tool library or PCB source file that runs code, or reads or writes files it should not.
-- An installed app accepting an update that is not an Spinnvill release.
+- An installed app accepting an update that is not a NuVoxel Machines release.
 - Error reports sending more than the app says they send.
 
 Vulnerabilities in the Makera Z1's firmware belong with Makera.

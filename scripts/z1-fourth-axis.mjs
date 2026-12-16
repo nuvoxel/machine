@@ -123,7 +123,7 @@ for (const model of MODELS) {
   const glb = writeGlb(mesh, {
     name: model.title,
     generator:
-      "Spinnvill 4th axis (scripts/z1-fourth-axis.mjs, occt-import-js)",
+      "NuVoxel Machines 4th axis (scripts/z1-fourth-axis.mjs, occt-import-js)",
     color: model.color,
     extras: {
       source,

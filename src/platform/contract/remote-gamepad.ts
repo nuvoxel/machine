@@ -9,7 +9,7 @@ import {
 export const REMOTE_GAMEPAD_NETWORKS = ["loopback", "lan"] as const
 
 export const RemoteGamepadSettingsSchema = z.strictObject({
-  /** Whether Spinnvill listens for a paired panel's gamepad at all. Off until turned on. */
+  /** Whether NuVoxel Machines listens for a paired panel's gamepad at all. Off until turned on. */
   enabled: z.boolean(),
   /** This computer only (127.0.0.1), or every local network address. */
   network: z.enum(REMOTE_GAMEPAD_NETWORKS),
