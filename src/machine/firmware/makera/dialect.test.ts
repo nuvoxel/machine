@@ -31,7 +31,7 @@ describe("tool-change spindle interlock", () => {
         (error) =>
           error instanceof ProgramError &&
           error.line === 1 &&
-          /before tool calibration completes/.test(error.message),
+          /changes tools or probes with a spindle start/.test(error.message),
         line
       )
     }

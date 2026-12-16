@@ -40,7 +40,8 @@ export const PanelHaloSchema = z.object({
 export type PanelHalo = z.infer<typeof PanelHaloSchema>
 
 export const PanelInfoSchema = z.object({
-  product: z.literal("FillaPanel"),
+  /** Panels called themselves "FillaPanel" before firmware 2026.12.15.001. */
+  product: z.enum(["NuVoxel Panel", "FillaPanel"]),
   api: z.literal(FILLAPANEL_API),
   /** The panel's hostname, which is its ID for pairing. */
   id: RemotePanelIdSchema,
