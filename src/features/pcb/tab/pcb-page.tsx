@@ -210,7 +210,7 @@ function PcbWorkspace({
   const frame = useStepFrame(plate, state)
   const next = states.findIndex((item) => item.next)
   const layout = useDefaultLayout({
-    id: "spinnvill-pcb",
+    id: "nuvoxel-machines-pcb",
     panelIds: ["steps", "viewer", "panel"],
     onlySaveAfterUserInteractions: true,
   })

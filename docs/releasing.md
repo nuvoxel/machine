@@ -1,8 +1,8 @@
 # Releasing
 
-`npm run dist:mac` builds `release/NuVoxel-Machines-<version>-universal.dmg`, and the `-universal-mac.zip` that installed apps update from: one app for Apple silicon and Intel, signed with a Developer ID Application certificate, notarized by Apple and stapled, so it opens on any Mac without a Gatekeeper warning. `npm run package:mac` is the quick build for this Mac only: an ad-hoc signed `release/mac*/NuVoxel Machines.app`, not notarized.
+`npm run dist:mac` builds `release/NuVoxel-Machines-<version>-universal.dmg`, and the `-universal.zip` that installed apps update from: one app for Apple silicon and Intel, signed with a Developer ID Application certificate, notarized by Apple and stapled, so it opens on any Mac without a Gatekeeper warning. `npm run package:mac` is the quick build for this Mac only: an ad-hoc signed `release/mac*/NuVoxel Machines.app`, not notarized.
 
-`npm run dist:win` builds `release/NuVoxel-Machines-Setup-<version>.exe`, the Windows installer, for x64, which Windows on Arm runs emulated. It installs NuVoxel Machines for the user who runs it, in `%LOCALAPPDATA%\Programs\spinnvill`, without administrator rights, and installed apps update from it. It is not signed yet ([Signing on Windows](#signing-on-windows)). `npm run package:win` builds the same without reading `.env`; both run on macOS as well as on Windows.
+`npm run dist:win` builds `release/NuVoxel-Machines-Setup-<version>.exe`, the Windows installer, for x64, which Windows on Arm runs emulated. It installs NuVoxel Machines for the user who runs it, in `%LOCALAPPDATA%\Programs\nuvoxel-machines`, without administrator rights, and installed apps update from it. Release builds are signed through SignPath once it is set up ([Signing on Windows](#signing-on-windows)). `npm run package:win` builds the same without reading `.env`; both run on macOS as well as on Windows.
 
 Packaged apps keep only Electron's English resources (`electronLanguages` in [electron-builder.yml](../electron-builder.yml): `en` on macOS, `en-US` on Windows, which names them by region), as the interface is English: without Chromium's other translations the app is 50 MB smaller, and whatever the computer's language, Chromium's locale is en-US (times and numbers the app formats with the default locale look as they do in the US) and macOS's own dialogs are in English.
 
@@ -150,17 +150,47 @@ The release notes are the release's section of CHANGELOG.md: the titles of the `
 
 ## Signing on Windows
 
-The Windows installer is not signed yet, so SmartScreen warns before it runs ("Windows protected your PC") until the user chooses **More info**, then **Run anyway**. It is to be signed through [SignPath Foundation](https://signpath.org), which signs open-source projects' releases for free with its own certificate: Windows then names SignPath Foundation as the publisher. The foundation signs only what a project already releases, so the first Windows releases ship unsigned. Its [terms](https://signpath.org/terms) also ask for a code signing policy on the project's site, naming who writes, reviews and approves releases ([CODE_SIGNING.md](../CODE_SIGNING.md)), multi-factor sign-in for everyone on the team, and a person's approval of every signing request.
+Windows releases are signed through [SignPath Foundation](https://signpath.org), which signs open-source projects' releases for free with its own certificate: Windows then names SignPath Foundation as the publisher, and SmartScreen stops warning once the certificate has built up reputation. Until SignPath is set up, the installer ships unsigned and Windows warns before it runs it ("Windows protected your PC") until the user chooses **More info**, then **Run anyway**. The foundation signs only what a project already releases, so the first Windows releases ship unsigned.
+
+[.github/actions/windows-installer](../.github/actions/windows-installer/action.yml) builds the installer for both release paths, release.yml and a fork's release tag ([Packages on a fork](#packages-on-a-fork)). With SignPath set up it:
+
+1. Builds the installer as before, then uploads the unpacked app, `release/win-unpacked`, as a run artifact and submits a signing request with the artifact configuration `app`, which signs `NuVoxel Machines.exe`.
+2. Packs the installer again from the signed app (`electron-builder --prepackaged`), uploads it and submits a second request with the artifact configuration `installer`, which signs `NuVoxel-Machines-Setup-<version>.exe`.
+3. Writes `latest.yml` and the blockmap again for the signed installer ([scripts/windows-update-feed.mjs](../scripts/windows-update-feed.mjs)): signing changes the file, and installed apps check every download against the size and sha512 in `latest.yml`.
+
+Each request waits, up to 45 minutes, for an approver to approve it in SignPath, so a signed Windows build takes two approvals. SignPath fetches each artifact from the run itself and checks that it came from this repository's workflow on GitHub-hosted runners, so only what this repository builds can be signed. On a fork's tag path only release tags are signed; pushes to `main` build unsigned packages without asking anyone. The artifact configurations are kept in [.signpath/artifact-configurations](../.signpath/artifact-configurations): they restrict each file to its name, the product name and the release's version, as SignPath Foundation requires. Change them in SignPath and here together.
+
+SignPath Foundation's [terms](https://signpath.org/terms) also ask for an OSI-approved license, a release that already exists in the form to be signed, the [code signing policy](../CODE_SIGNING.md) linked from the project's home page with the team's roles and a privacy statement, multi-factor sign-in for everyone on the team on GitHub and SignPath, and a person's approval of every signing request.
+
+### Setting up SignPath
+
+Once the foundation has accepted the project and SignPath has created its organization:
+
+1. In SignPath, link the predefined **GitHub.com** trusted build system to the project, and install the SignPath GitHub App on this repository.
+2. Under the project's **Artifact Configurations**, add `app` and `installer` with the contents of the two files in `.signpath/artifact-configurations`.
+3. In the `release-signing` signing policy, allow only release tags (`refs/tags/v*`) and, for release.yml, `main`, and require an approver's approval.
+4. Create a CI user with the Submitter role on that policy and an API token, then store the token and the IDs:
+
+   ```sh
+   gh secret set SIGNPATH_API_TOKEN --repo OWNER/REPO
+   gh variable set SIGNPATH_ORGANIZATION_ID --repo OWNER/REPO --body <organization ID>
+   gh variable set SIGNPATH_PROJECT_SLUG --repo OWNER/REPO --body <project slug>
+   gh variable set SIGNPATH_SIGNING_POLICY_SLUG --repo OWNER/REPO --body release-signing
+   ```
+
+   The token is a repository secret because a fork's release tag cannot use the `release` environment, which only `main` deploys to. It can only ask for signatures, each of which an approver still approves.
+
+Without all four, the action builds the installer unsigned and says so in the run's notices. electron-updater checks an update's Authenticode signature only against a publisher named in `app-update.yml`, and the build names none, so the NuVoxel manifest signature is still what vouches for an update ([Updates](#updates)).
 
 ## Releasing from a Mac
 
-This needs the Developer ID Application certificate in the login keychain (only the team's Account Holder can create one: Xcode → Settings → Accounts → Manage Certificates → + → Developer ID Application) and a notarytool keychain profile, made once with `xcrun notarytool store-credentials spinnvill-notary --apple-id <Apple ID> --team-id <team id>` and an app-specific password from account.apple.com.
+This needs the Developer ID Application certificate in the login keychain (only the team's Account Holder can create one: Xcode → Settings → Accounts → Manage Certificates → + → Developer ID Application) and a notarytool keychain profile, made once with `xcrun notarytool store-credentials nuvoxel-machines-notary --apple-id <Apple ID> --team-id <team id>` and an app-specific password from account.apple.com.
 
 Copy `.env.example` to `.env`, which git ignores, and set `CSC_NAME` to the certificate's name without "Developer ID Application: " and `APPLE_KEYCHAIN_PROFILE` to the profile. `npm run dist:mac` reads it; variables already set in the shell win. The first signing asks whether `codesign` may use the certificate's key: **Always Allow** saves a prompt per file. `spctl --assess -vv release/mac-universal/NuVoxel Machines.app` reports `source=Notarized Developer ID` for a good build.
 
 ## Error reports
 
-Apps report errors to Sentry ([architecture.md](architecture.md#errors-and-logs)) when they were built with its DSN, `SENTRY_DSN`, which says where reports go and is not a secret. Every build takes it from the environment or `.env` (dev runs too: their reports say `development`, releases `production`), and a build without one reports nothing. Reports name the release `spinnvill@<version>`.
+Apps report errors to Sentry ([architecture.md](architecture.md#errors-and-logs)) when they were built with its DSN, `SENTRY_DSN`, which says where reports go and is not a secret. Every build takes it from the environment or `.env` (dev runs too: their reports say `development`, releases `production`), and a build without one reports nothing. Reports name the release `nuvoxel-machines@<version>`.
 
 Release builds also upload their source maps, so that reports show the source rather than the minified bundles, and then delete them: the app ships without them. That takes a Sentry auth token, `SENTRY_AUTH_TOKEN` (an organization token, from Sentry's Settings → Auth Tokens), with `SENTRY_ORG` and `SENTRY_PROJECT`, the organization's and the project's slugs. A build uploads only when the token is in its environment: `npm run dist:mac` reads it from `.env`, and `npm run build` and dev runs never upload. A failed upload does not stop the build; its reports show minified code.
 

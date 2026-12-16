@@ -76,7 +76,7 @@ export class ErrorReports {
     if (dsn) {
       Sentry.init({
         dsn,
-        release: `spinnvill@${app.getVersion()}`,
+        release: `nuvoxel-machines@${app.getVersion()}`,
         environment: app.isPackaged ? "production" : "development",
         ipcMode: Sentry.IPCMode.Classic,
         sendDefaultPii: false,

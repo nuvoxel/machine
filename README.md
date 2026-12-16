@@ -4,7 +4,7 @@ NuVoxel Machines is a free desktop app for preparing, checking and running jobs 
 
 **[Download the latest release](https://github.com/nuvoxel/machine/releases/latest)**, or get it from [nuvoxel.com](https://nuvoxel.com). Installed apps tell you when a new release is out; releases signed with NuVoxel's key are marked Official ([Updates](docs/releasing.md#updates)).
 
-NuVoxel Machines is NuVoxel's build of [Spinnvill](https://github.com/passeride/openspindle), itself an independent fork of [OpenSpindle](https://github.com/openspindle/openspindle). Original copyright and the MIT license are preserved in [LICENSE](LICENSE). Projects and tool libraries from Spinnvill and OpenSpindle open as they are, and an installed app picks up their settings the first time it starts; their format identifiers and the identifiers used by older integrations are kept for compatibility.
+NuVoxel Machines is NuVoxel's build of [Spinnvill](https://github.com/passeride/openspindle), itself an independent fork of [OpenSpindle](https://github.com/openspindle/openspindle). Original copyright and the MIT license are preserved in [LICENSE](LICENSE). Projects and tool libraries from both open as they are, and an installed app picks up their settings the first time it starts; their format identifiers and the identifiers used by older integrations are kept for compatibility.
 
 ![The Job tab running a PCB job on a Z1: the run's stages, the 3D view with the machine's camera feed, the G-code as the machine receives it and the console](docs/images/job.webp)
 
@@ -13,7 +13,7 @@ NuVoxel Machines is NuVoxel's build of [Spinnvill](https://github.com/passeride/
 
 ## What's different from OpenSpindle?
 
-NuVoxel Machines keeps OpenSpindle's Makera Z1 controller, plate-based workspace, NC import, Fusion 360 integration, PCB workflows and firmware-aware preview, and extends them into a more complete workshop environment. The following comparison describes the features on the `main` branch, not necessarily every downloadable release. It is relative to [upstream OpenSpindle](https://github.com/openspindle/openspindle); most of it comes from Spinnvill, whose [live source comparison](https://github.com/passeride/openspindle/compare/openspindle:main...passeride:main) shows the exact code differences.
+NuVoxel Machines keeps OpenSpindle's Makera Z1 controller, plate-based workspace, NC import, Fusion 360 integration, PCB workflows and firmware-aware preview, and extends them into a more complete workshop environment. The following comparison describes the features on the `main` branch, not necessarily every downloadable release. It is relative to [upstream OpenSpindle](https://github.com/openspindle/openspindle); much of it was built in that fork, whose [live source comparison](https://github.com/passeride/openspindle/compare/openspindle:main...passeride:main) shows the exact code differences.
 
 | Area                 | What's added or extended                                                                                                |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -170,7 +170,7 @@ Download the file for your computer from the [latest release](https://github.com
 
 **macOS:** open the DMG and drag NuVoxel Machines to **Applications**. Until NuVoxel's builds are notarized by Apple, macOS refuses to open it the first time: open it once, then choose **Open Anyway** in **System Settings › Privacy & Security**. Allow local network access when macOS asks, or NuVoxel Machines cannot reach the machine; you can turn it on later in **System Settings › Privacy & Security › Local Network**.
 
-**Windows:** run the installer: it installs NuVoxel Machines for your user, without administrator rights, and starts it. It is not signed yet, so Windows warns before running it: choose **More info**, then **Run anyway**. Allow NuVoxel Machines through the firewall when Windows asks, or it does not find machines on the network; entering a machine's IP address works either way.
+**Windows:** run the installer: it installs NuVoxel Machines for your user, without administrator rights, and starts it. Until releases are signed through SignPath Foundation ([Code signing policy](CODE_SIGNING.md)), Windows warns before running it: choose **More info**, then **Run anyway**. Allow NuVoxel Machines through the firewall when Windows asks, or it does not find machines on the network; entering a machine's IP address works either way.
 
 **Linux:** mark the AppImage executable and open it. For FreeCAD handoff, select that executable AppImage as the NuVoxel Machines program.
 

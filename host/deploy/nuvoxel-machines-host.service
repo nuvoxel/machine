@@ -5,18 +5,18 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/spinnvill
-EnvironmentFile=/etc/spinnvill-host.env
-ExecStart=/usr/bin/node /opt/spinnvill/dist-host/index.js
+WorkingDirectory=/opt/nuvoxel-machines
+EnvironmentFile=/etc/nuvoxel-machines-host.env
+ExecStart=/usr/bin/node /opt/nuvoxel-machines/dist-host/index.js
 Restart=on-failure
 RestartSec=5
-User=spinnvill
-Group=spinnvill
+User=nuvoxel-machines
+Group=nuvoxel-machines
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/var/lib/spinnvill
+ReadWritePaths=/var/lib/nuvoxel-machines
 
 [Install]
 WantedBy=multi-user.target

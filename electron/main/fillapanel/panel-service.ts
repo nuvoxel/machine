@@ -3,7 +3,7 @@ import { readFile, stat } from "node:fs/promises"
 import path from "node:path"
 import { dialog } from "electron"
 import type { BrowserWindow, OpenDialogOptions } from "electron"
-import { RpcError } from "@spinnvill/rpc"
+import { RpcError } from "@nuvoxel/rpc"
 import { z } from "zod"
 import {
   FILLAPANEL_HTTP_PORT,

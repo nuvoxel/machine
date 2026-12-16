@@ -108,8 +108,8 @@ export function FusionSource({ onDone }: { onDone: () => void }) {
             </EmptyMedia>
             <EmptyTitle>Set up connection with Fusion 360</EmptyTitle>
             <EmptyDescription>
-              In Autodesk Fusion, click NuVoxel Machines › Connect to Spinnvill.
-              A dialog will appear here to enter the six-digit code.
+              In Autodesk Fusion, click NuVoxel Machines › Connect to NuVoxel
+              Machines. A dialog will appear here to enter the six-digit code.
             </EmptyDescription>
           </EmptyHeader>
           <Button

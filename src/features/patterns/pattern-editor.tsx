@@ -234,7 +234,7 @@ export function PatternEditor({ initial, onApply, libraryCutting }: Props) {
             onClick={() => {
               if (output)
                 download(
-                  "spinnvill-pattern.gcode",
+                  "nuvoxel-machines-pattern.gcode",
                   output.generated.gcode,
                   "text/plain"
                 )
@@ -275,7 +275,7 @@ export function PatternEditor({ initial, onApply, libraryCutting }: Props) {
               onClick={() => {
                 if (output) {
                   download(
-                    "spinnvill-pattern.json",
+                    "nuvoxel-machines-pattern.json",
                     JSON.stringify(document, null, 2) + "\n",
                     "application/json"
                   )

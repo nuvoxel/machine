@@ -427,7 +427,7 @@ export async function generate(
 ) {
   const request = validateRequest(input)
   const { files, parameters } = request
-  const work = await mkdtemp(join(tmpdir(), "spinnvill-pcb-"))
+  const work = await mkdtemp(join(tmpdir(), "nuvoxel-machines-pcb-"))
   try {
     const drills = files.filter((file) => file.role === "drill")
     const drillNames = drills.map((file, index) =>

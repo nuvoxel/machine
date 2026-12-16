@@ -154,7 +154,7 @@ export function recommendedKinds(role: Role, method: DrillMethod): string[] {
 const isPcbPreset = (preset: CuttingPreset) => /\bpcb\b/i.test(preset.name)
 
 /** The id of NuVoxel Machines' own PCB preset for a cutter (`cutterPreset`), which no library preset has. */
-export const CUTTER_PRESET_ID = "spinnvill-pcb-cutter"
+export const CUTTER_PRESET_ID = "nuvoxel-machines-pcb-cutter"
 
 /**
  * NuVoxel Machines' own values for cutting FR4 with a flat end mill, by its diameter D (mm): depth per

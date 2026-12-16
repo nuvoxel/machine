@@ -305,7 +305,7 @@ function App() {
     <main className="mx-auto max-w-md p-8">
       <Card>
         <CardHeader>
-          <CardTitle>Connect to Spinnvill host</CardTitle>
+          <CardTitle>Connect to NuVoxel Machines host</CardTitle>
         </CardHeader>
         <CardContent>
           <form

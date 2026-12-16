@@ -1,15 +1,15 @@
 # Fusion 360
 
-The NuVoxel Machines Python add-in lets NuVoxel Machines discover NC programs in open Autodesk Fusion documents on the same computer. **Connect to Spinnvill** in Fusion opens a pairing dialog in NuVoxel Machines. After connecting, choose a program in NuVoxel Machines and import it: the add-in posts it using its configured Fusion post processor, and NuVoxel Machines imports the result as it does a dropped program ([importing](step-nc-projects.md#usage)). Its operations can be updated from Fusion later. Importing never sends commands to the machine.
+The NuVoxel Machines Python add-in lets NuVoxel Machines discover NC programs in open Autodesk Fusion documents on the same computer. **Connect to NuVoxel Machines** in Fusion opens a pairing dialog in NuVoxel Machines. After connecting, choose a program in NuVoxel Machines and import it: the add-in posts it using its configured Fusion post processor, and NuVoxel Machines imports the result as it does a dropped program ([importing](step-nc-projects.md#usage)). Its operations can be updated from Fusion later. Importing never sends commands to the machine.
 
 ## Install and connect
 
-1. Find the **SpinnvillBridge** folder that comes with NuVoxel Machines. On macOS, in Finder, open **Applications**, right-click **NuVoxel Machines.app**, choose **Show Package Contents** and open **Contents › Resources › fusion360**. On Windows, it is in `%LOCALAPPDATA%\Programs\spinnvill\resources\fusion360`. In Fusion, open **Utilities › Add-Ins › Scripts and Add-Ins**, add an add-in from your device, and select that folder. Run **SpinnvillBridge**, and keep **Run on Startup** on so it starts with Fusion. See the [add-in instructions](../integrations/fusion360/README.md) for its commands and installation details.
+1. Find the **NuVoxelBridge** folder that comes with NuVoxel Machines. On macOS, in Finder, open **Applications**, right-click **NuVoxel Machines.app**, choose **Show Package Contents** and open **Contents › Resources › fusion360**. On Windows, it is in `%LOCALAPPDATA%\Programs\nuvoxel-machines\resources\fusion360`. In Fusion, open **Utilities › Add-Ins › Scripts and Add-Ins**, add an add-in from your device, and select that folder. Run **NuVoxelBridge**, and keep **Run on Startup** on so it starts with Fusion. See the [add-in instructions](../integrations/fusion360/README.md) for its commands and installation details.
 2. In the Manufacture workspace, generate the toolpaths and configure an NC program with the postprocessor and settings appropriate for your machine. Use a separate NC program for each setup, with a single work origin.
-3. Keep NuVoxel Machines open and choose **NuVoxel Machines › Connect to Spinnvill** in Fusion. Enter the six-digit code Fusion shows in NuVoxel Machines' **Fusion 360 wants to connect** dialog, then click **Connect**. The program picker opens after connection; it is also available from **File › Import from Fusion 360**.
+3. Keep NuVoxel Machines open and choose **NuVoxel Machines › Connect to NuVoxel Machines** in Fusion. Enter the six-digit code Fusion shows in NuVoxel Machines' **Fusion 360 wants to connect** dialog, then click **Connect**. The program picker opens after connection; it is also available from **File › Import from Fusion 360**.
 4. Choose an NC program and click **Import**. NuVoxel Machines asks Fusion to post the current program and imports the resulting NC into the selected plate, or first asks which plate it goes to, how to split it and how to fix what the Z1 would not run as written. Check the tools NuVoxel Machines matched, the plate's stock and work origin, then review the program before running it from **Job**.
 
-Each connection code is usable once, expires after two minutes, and is locked after five incorrect attempts. Clicking **Connect to Spinnvill** again in Fusion creates a new request and code. Canceling the NuVoxel Machines dialog dismisses that request; repeated announcements do not reopen it. A request waits while an unrelated workspace dialog is open.
+Each connection code is usable once, expires after two minutes, and is locked after five incorrect attempts. Clicking **Connect to NuVoxel Machines** again in Fusion creates a new request and code. Canceling the NuVoxel Machines dialog dismisses that request; repeated announcements do not reopen it. A request waits while an unrelated workspace dialog is open.
 
 NuVoxel Machines exchanges a valid code for a token of its own, which both apps keep across restarts: connecting once is enough until **Disconnect**. You do not copy or paste a bearer token. NuVoxel Machines keeps it encrypted with the system's key store (the macOS Keychain, Windows' data protection), and the add-in keeps only a hash of it. **Disconnect** forgets the connection in NuVoxel Machines and, while Fusion runs, in the add-in. The add-in keeps the four newest connections, so an installed NuVoxel Machines and one in development can both stay connected; a fifth pushes out the oldest, which then connects again. When Fusion no longer accepts NuVoxel Machines' token, NuVoxel Machines drops it and asks to connect again. If an exchange is interrupted after the code is consumed, request a fresh code in Fusion. Both apps must run on the same computer.
 
@@ -30,10 +30,10 @@ Tools are matched to your tool library by what the post writes of them: name, di
 A post can describe the setup's stock, and the fixtures holding it, in comments NuVoxel Machines reads, in millimetres along the work coordinate system's axes:
 
 ```text
-;@SPINNVILL|STOCK|width=101|depth=71|height=1.6
-;@SPINNVILL|WORK_ORIGIN|x=0|y=0|z=1.6
-;@SPINNVILL|STOCK_ANCHOR|relative_to=anchor-1|x=47|y=22.01
-;@SPINNVILL|FIXTURE|name=PCB Jig 100x70:1|x=0.49|y=0.98|z=-2.41|width=100.02|depth=78.02|height=2.42
+;@NUVOXEL|STOCK|width=101|depth=71|height=1.6
+;@NUVOXEL|WORK_ORIGIN|x=0|y=0|z=1.6
+;@NUVOXEL|STOCK_ANCHOR|relative_to=anchor-1|x=47|y=22.01
+;@NUVOXEL|FIXTURE|name=PCB Jig 100x70:1|x=0.49|y=0.98|z=-2.41|width=100.02|depth=78.02|height=2.42
 ```
 
 - `STOCK`: the stock box's size along X, Y and Z.
@@ -72,7 +72,7 @@ The add-in serves the authenticated NC program catalog and posting requests on `
 
 Requests are bounded, never redirected, and validated before data reaches the workspace. The add-in accepts no cross-origin browser requests and does not listen on the local network. Listing reads metadata; only an import or an update requests posting. Autodesk API access runs on Fusion's main thread through its custom-event mechanism, while network work runs separately. Posting does not regenerate toolpaths, save the document, or execute a machine program.
 
-If the add-in cannot start, check whether another copy is using its port. If NuVoxel Machines' discovery port is occupied, close the other running NuVoxel Machines instance and restart the one you want to pair. If no dialog appears, open NuVoxel Machines, finish any open dialog, and click **Connect to Spinnvill** in Fusion again. If a program disappears, reopen its document in Fusion and refresh the list. After updating the add-in, stop it and run it again in Fusion. Catalog identifiers last only for the running add-in session; updates find a program by its document's and its own ids, or by their names with an add-in older than NuVoxel Machines. An add-in older than NuVoxel Machines' keeps no connection across its restarts: connect again after starting it.
+If the add-in cannot start, check whether another copy is using its port. If NuVoxel Machines' discovery port is occupied, close the other running NuVoxel Machines instance and restart the one you want to pair. If no dialog appears, open NuVoxel Machines, finish any open dialog, and click **Connect to NuVoxel Machines** in Fusion again. If a program disappears, reopen its document in Fusion and refresh the list. After updating the add-in, stop it and run it again in Fusion. Catalog identifiers last only for the running add-in session; updates find a program by its document's and its own ids, or by their names with an add-in older than NuVoxel Machines. An add-in older than NuVoxel Machines' keeps no connection across its restarts: connect again after starting it.
 
 Each post the add-in makes leaves lines starting `NuVoxel Machines:` in Fusion's log (**Text Commands › paths.get** names its file): what it handed the post of the setup, and the markers the post wrote.
 

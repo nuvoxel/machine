@@ -40,7 +40,7 @@ const data = resolve(hostEnvironment("HOST_DATA") ?? "./openspindle-data")
 const token = hostEnvironment("HOST_TOKEN")
 if (!token || token.length < 32)
   throw new Error(
-    "Set SPINNVILL_HOST_TOKEN to an access key of at least 32 characters."
+    "Set NUVOXEL_HOST_TOKEN to an access key of at least 32 characters."
   )
 const expectedKey = createHash("sha256").update(token).digest()
 const web = fileURLToPath(new URL("./web", import.meta.url))
@@ -87,7 +87,7 @@ process.on("exit", () => {
 })
 if (hostEnvironment("USB_ID") && hostEnvironment("MACHINE_HOST"))
   throw new Error(
-    "Configure either SPINNVILL_USB_ID or SPINNVILL_MACHINE_HOST, never both."
+    "Configure either NUVOXEL_USB_ID or NUVOXEL_MACHINE_HOST, never both."
   )
 if (hostEnvironment("USB_ID")?.startsWith("usb-path:"))
   throw new Error(

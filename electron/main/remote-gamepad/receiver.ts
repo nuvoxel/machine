@@ -11,7 +11,7 @@ import type {
   PanelMessage,
   PanelState,
   RemotePad,
-  SpinnvillMessage,
+  AppMessage,
 } from "../../../src/platform/contract/remote-gamepad-wire.ts"
 import type {
   RemoteGamepadInput,
@@ -355,11 +355,11 @@ export class RemoteGamepadReceiver {
     })
   }
 
-  private send(session: Session, message: SpinnvillMessage) {
+  private send(session: Session, message: AppMessage) {
     this.sendTo(session.address, session.port, message)
   }
 
-  private sendTo(address: string, port: number, message: SpinnvillMessage) {
+  private sendTo(address: string, port: number, message: AppMessage) {
     const key = this.pairing?.key
     if (!this.socket || !key) return
     this.socket.send(seal(key, message), port, address, (error) => {

@@ -54,7 +54,7 @@ Every `MACHINING_WORKPLAN` requires at least one sequence relationship to a `MAC
 
 ## Exact source and project payload
 
-The standard `ACTION_PROPERTY` → `ACTION_PROPERTY_REPRESENTATION` → `REPRESENTATION` → `DESCRIPTIVE_REPRESENTATION_ITEM` structure stores application-defined text. Names beginning `spinnvill:` belong to this application profile; they are not standardized machining properties. The representation uses `REPRESENTATION_CONTEXT('','units not necessary')` because its items contain descriptive text, not geometry. `DESCRIPTIVE_REPRESENTATION_ITEM` supplies a name and text description. [Descriptive representation item](https://www.steptools.com/stds/stp_aim/html/t_descriptive_representation_item.html), [representation definition](https://www.steptools.com/stds/stp_aim/html/t_representation.html)
+The standard `ACTION_PROPERTY` → `ACTION_PROPERTY_REPRESENTATION` → `REPRESENTATION` → `DESCRIPTIVE_REPRESENTATION_ITEM` structure stores application-defined text. Names beginning `nuvoxel-machines:` belong to this application profile; they are not standardized machining properties. The representation uses `REPRESENTATION_CONTEXT('','units not necessary')` because its items contain descriptive text, not geometry. `DESCRIPTIVE_REPRESENTATION_ITEM` supplies a name and text description. [Descriptive representation item](https://www.steptools.com/stds/stp_aim/html/t_descriptive_representation_item.html), [representation definition](https://www.steptools.com/stds/stp_aim/html/t_representation.html)
 
 The main workplan has an action property named `openspindle:project`. Its representation contains:
 

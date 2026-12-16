@@ -66,7 +66,7 @@ Kodegjennomgang og simulator kan bekrefte deler av kontrakten. Fysisk verifikasj
 
 ## Validering og milepæler
 
-Hvert repo følger egne påkrevde bygg-, type- og formateringskontroller. Spinnvills AGENTS.md sier at automatiske tester ikke legges til eller kjøres uten brukerbestilling; det endres ikke av denne planen. Manuell interoperabilitetsmatrise skal dekke mm/inch-NC med mm-modell, forskjøvet/rotert CAM-modell, V-bit, manglende materialkort, flere verktøy, korrupte og store pakker, save/reopen og Undo.
+Hvert repo følger egne påkrevde bygg-, type- og formateringskontroller. NuVoxel Machiness AGENTS.md sier at automatiske tester ikke legges til eller kjøres uten brukerbestilling; det endres ikke av denne planen. Manuell interoperabilitetsmatrise skal dekke mm/inch-NC med mm-modell, forskjøvet/rotert CAM-modell, V-bit, manglende materialkort, flere verktøy, korrupte og store pakker, save/reopen og Undo.
 
 Historikk og vert må i tillegg gjennomgå avbrutt jobb, kamerafeil, full disk, to nettlesere, samtidig opplasting, ugyldig nøkkel, nettbrudd og restart. Ingen sjekkliste eller forhåndsvisning erstatter verifisert fysisk arbeidsnull og oppspenning.
 

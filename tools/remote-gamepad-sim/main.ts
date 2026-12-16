@@ -11,7 +11,7 @@ import {
   REMOTE_GAMEPAD_PERIOD_MS,
   REMOTE_GAMEPAD_PROTOCOL,
   RemoteGamepadKeySchema,
-  SpinnvillMessageSchema,
+  AppMessageSchema,
 } from "../../src/platform/contract/remote-gamepad-wire.ts"
 import type { RemotePad } from "../../src/platform/contract/remote-gamepad-wire.ts"
 import {
@@ -169,7 +169,7 @@ function sendHello() {
 }
 
 socket.on("message", (data) => {
-  const message = SpinnvillMessageSchema.safeParse(open(key, data))
+  const message = AppMessageSchema.safeParse(open(key, data))
   if (!message.success) {
     console.log("Ignored a reply that is not sealed with the key or not valid")
     return

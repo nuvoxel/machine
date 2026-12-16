@@ -60,7 +60,7 @@ export function LoadIssuesDialog() {
       )
       return host.files.save({
         kind: "recovery",
-        suggestedName: `spinnvill-recovery-${new Date().toISOString().slice(0, 10)}.json`,
+        suggestedName: `nuvoxel-machines-recovery-${new Date().toISOString().slice(0, 10)}.json`,
         contents: JSON.stringify(copies, null, 2),
       })
     },

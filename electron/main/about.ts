@@ -27,7 +27,7 @@ async function credits(): Promise<string | undefined> {
     )
     const license = await readFile(
       app.isPackaged
-        ? path.join(process.resourcesPath, "LICENSE.spinnvill.txt")
+        ? path.join(process.resourcesPath, "LICENSE.nuvoxel-machines.txt")
         : fileURLToPath(new URL("../../LICENSE", import.meta.url)),
       "utf8"
     )

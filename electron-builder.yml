@@ -20,14 +20,14 @@ npmRebuild: false
 # licenses of Electron and of the Chromium, Node.js and other software it includes, which they refer to.
 extraResources:
   - from: LICENSE
-    to: LICENSE.spinnvill.txt
+    to: LICENSE.nuvoxel-machines.txt
   - from: build/third-party-notices.json
     to: third-party-notices.json
   - from: node_modules/electron/dist/LICENSE
     to: LICENSE.electron.txt
   # Fusion loads the Python add-in from a folder outside app.asar.
-  - from: integrations/fusion360/SpinnvillBridge
-    to: fusion360/SpinnvillBridge
+  - from: integrations/fusion360/NuVoxelBridge
+    to: fusion360/NuVoxelBridge
     filter:
       - "**/*.py"
       - "**/*.manifest"

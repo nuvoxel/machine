@@ -107,7 +107,7 @@ export function ErrorReportDialog({
       const attachments: ReportAttachment[] = []
       if (fields.attachLog)
         attachments.push({
-          filename: "spinnvill.log",
+          filename: "nuvoxel-machines.log",
           data: await host.diagnostics.readLog(),
           contentType: "text/plain",
         })

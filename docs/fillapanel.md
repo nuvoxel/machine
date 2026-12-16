@@ -144,7 +144,7 @@ What the display shows now: a 24-bit BMP (`image/bmp`, 800 × 480 landscape as a
 | `system.state`                   | `normal`, `updating`, `update-pending`, `restarting`; `progress` 0–100 or −1                                                                            |
 | `idle`                           | whether the panel will restart or change its network now, and if not why                                                                                |
 | `gamepad.paired`                 | the pad paired over Bluetooth, or `null`; `name` up to 64, `address` up to 32 characters                                                                |
-| `gamepad.spinnvill`              | where the panel sends its pad ([remote gamepad](remote-gamepad.md)), whether a session is open and whether the last ack said armed; `null` when not set |
+| `gamepad.nuvoxel-machines`              | where the panel sends its pad ([remote gamepad](remote-gamepad.md)), whether a session is open and whether the last ack said armed; `null` when not set |
 
 `halo` is what the LED ring shows now, so a client can draw it alike, as the panel renders it on a 25 ms tick: `off` dark; `solid` every LED `color`; `breathe` the ring in `color` at level 0.15 + 0.85 · ½(1 − cos(2πt / 2.5 s)); `chase` a comet in `color` whose head moves one LED per 50 ms (1.2 s a lap) with a 6-LED tail weighted (6 − d) / 6; `blink` `color` 250 ms on, 250 ms off; `split` LEDs 0–11 `color` (the bit to load), 12–23 `color2` (the bit coming out). `brightness` scales it (0–100). Where LED 0 sits on the ring is not confirmed yet.
 

@@ -35,22 +35,23 @@ export type MarkedStock = {
   readonly fixtures: readonly MarkedFixture[]
 }
 
-const PREFIX = ";@SPINNVILL|"
+const PREFIX = ";@NUVOXEL|"
+/** The prefix posts and exports wrote when the app was called Spinnvill, which some still do. */
+const EARLIER_PREFIX = ";@SPINNVILL|"
 
-/** NuVoxel Machines' markers (`;@SPINNVILL|TYPE|key=value|…`) by their type, in program order. */
+/** NuVoxel Machines' markers (`;@NUVOXEL|TYPE|key=value|…`) by their type, in program order. */
 function markers(
   lines: readonly string[]
 ): ReadonlyMap<string, readonly Readonly<Record<string, string>>[]> {
   const found = new Map<string, Record<string, string>[]>()
   for (const line of lines) {
     const text = line.trim()
-    if (
-      !text.startsWith(";@") ||
-      text.length > 4096 ||
-      text.slice(0, PREFIX.length).toUpperCase() !== PREFIX
+    if (!text.startsWith(";@") || text.length > 4096) continue
+    const prefix = [PREFIX, EARLIER_PREFIX].find(
+      (start) => text.slice(0, start.length).toUpperCase() === start
     )
-      continue
-    const [type, ...entries] = text.slice(PREFIX.length).split("|")
+    if (!prefix) continue
+    const [type, ...entries] = text.slice(prefix.length).split("|")
     const values: Record<string, string> = {}
     for (const entry of entries) {
       const equals = entry.indexOf("=")
@@ -109,10 +110,10 @@ function fixture(
 /**
  * The stock a program describes in NuVoxel Machines' markers, as the Makera Z1 post for Fusion 360
  * writes them, in millimetres, on `fallback`'s other properties:
- * - `;@SPINNVILL|STOCK|width=…|depth=…|height=…`, its size along X, Y and Z;
- * - `;@SPINNVILL|WORK_ORIGIN|x=…|y=…|z=…`, the program's zero from its front-left bottom corner;
- * - `;@SPINNVILL|STOCK_ANCHOR|relative_to=…|x=…|y=…`, that corner's X and Y from a stored anchor;
- * - `;@SPINNVILL|FIXTURE|name=…|x=…|y=…|z=…|width=…|depth=…|height=…`, one for each fixture
+ * - `;@NUVOXEL|STOCK|width=…|depth=…|height=…`, its size along X, Y and Z;
+ * - `;@NUVOXEL|WORK_ORIGIN|x=…|y=…|z=…`, the program's zero from its front-left bottom corner;
+ * - `;@NUVOXEL|STOCK_ANCHOR|relative_to=…|x=…|y=…`, that corner's X and Y from a stored anchor;
+ * - `;@NUVOXEL|FIXTURE|name=…|x=…|y=…|z=…|width=…|depth=…|height=…`, one for each fixture
  *   holding it: its name, its box's front-left bottom corner from that corner, and its size.
  *
  * Null without a stock marker, or with one that does not make a valid stock. A work origin,

@@ -6,8 +6,8 @@ import {
 } from "electron"
 import type { BrowserWindow, MessagePortMain, UtilityProcess } from "electron"
 import { fileURLToPath } from "node:url"
-import { createEndpoint } from "@spinnvill/rpc"
-import type { EmptyContract, Peer } from "@spinnvill/rpc"
+import { createEndpoint } from "@nuvoxel/rpc"
+import type { EmptyContract, Peer } from "@nuvoxel/rpc"
 import {
   disconnectedSnapshot,
   isJobActive,
@@ -119,7 +119,7 @@ export class MachineHost {
       if (!this.system) throw new Error("The machine process is not running.")
       await files.save({
         kind: "trace",
-        suggestedName: `spinnvill-protocol-${stamp}.txt`,
+        suggestedName: `nuvoxel-machines-protocol-${stamp}.txt`,
         contents: await this.system.call("machine.protocolTrace", undefined),
       })
     } catch (error) {

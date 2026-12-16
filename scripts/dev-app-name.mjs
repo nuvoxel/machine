@@ -2,7 +2,7 @@
 /**
  * macOS titles the application menu with the running bundle's name, which app.setName cannot
  * change, and the About panel shows the bundle's icon, which app.dock.setIcon does not change.
- * Dev and preview runs launch Electron's bundle from node_modules (the Spinnvill.app copy
+ * Dev and preview runs launch Electron's bundle from node_modules (the NuVoxel Machines.app copy
  * that scripts/dev-app-bundle.mjs makes), so give that bundle NuVoxel Machines' name and icon;
  * packaged builds take both from electron-builder.
  */

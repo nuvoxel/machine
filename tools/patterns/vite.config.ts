@@ -14,7 +14,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     {
-      name: "spinnvill-license",
+      name: "nuvoxel-machines-license",
       generateBundle() {
         this.emitFile({
           type: "asset",

@@ -6,12 +6,14 @@ import {
 import type { LaserMaterial } from "@/domain/laser/laser-material"
 import { newId } from "@/domain/primitives"
 
-/** A laser material library file: `spinnvill-laser-materials`, version 1. */
-const FORMAT = "spinnvill-laser-materials"
+/** A laser material library file: `nuvoxel-machines-laser-materials`, version 1. */
+const FORMAT = "nuvoxel-machines-laser-materials"
+/** The format's name in files saved when the app was called Spinnvill. */
+const EARLIER_FORMAT = "spinnvill-laser-materials"
 const VERSION = 1
 
 const FileSchema = z.object({
-  format: z.literal(FORMAT),
+  format: z.enum([FORMAT, EARLIER_FORMAT]),
   version: z.int().positive(),
   materials: z.array(z.unknown()).max(LASER_MATERIAL_LIMIT),
 })

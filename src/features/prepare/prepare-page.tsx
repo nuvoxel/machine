@@ -16,7 +16,7 @@ export function PreparePage({
   viewer,
 }: { sidebar?: ReactNode; viewer?: ReactNode } = {}) {
   const layout = useDefaultLayout({
-    id: "spinnvill-prepare",
+    id: "nuvoxel-machines-prepare",
     panelIds: ["sidebar", "viewer"],
     onlySaveAfterUserInteractions: true,
   })

@@ -44,7 +44,7 @@ Detaljer: [USB-oppsett](docs/usb-serial.md) og [ADR 0001](adr/0001-reliable-z1-c
 
 ## 5. Begge kameraer og timelapse
 
-- [ ] Installér ffmpeg på Linux-hosten, velg riktig USB-webkamera via `SPINNVILL_WEBCAM_DEVICE` og kontroller videotilgang for servicebrukeren.
+- [ ] Installér ffmpeg på Linux-hosten, velg riktig USB-webkamera via `NUVOXEL_WEBCAM_DEVICE` og kontroller videotilgang for servicebrukeren.
 - [ ] Aktivér Makera-kameraet og webkameraet separat. Bytt mellom ett kamera og begge samtidig i nettleseren.
 - [ ] Sett eget timelapse-intervall per kamera, lagre, og kjør en kort jobb med begge kameraer aktivert. Opptak krever både aktivt kamera og aktivert jobb-timelapse.
 - [ ] Lukk nettleseren under opptak og åpne igjen. Begge bildeseriene skal fortsatt vokse mens jobben er aktiv.

@@ -109,7 +109,7 @@ export const PanelMessageSchema = z.discriminatedUnion("type", [
 ])
 export type PanelMessage = z.infer<typeof PanelMessageSchema>
 
-export const SpinnvillWelcomeSchema = z.strictObject({
+export const AppWelcomeSchema = z.strictObject({
   v: z.literal(REMOTE_GAMEPAD_PROTOCOL),
   type: z.literal("welcome"),
   panel: PanelIdSchema,
@@ -121,7 +121,7 @@ export const SpinnvillWelcomeSchema = z.strictObject({
   staleMs: z.int().positive(),
 })
 
-export const SpinnvillAckSchema = z.strictObject({
+export const AppAckSchema = z.strictObject({
   v: z.literal(REMOTE_GAMEPAD_PROTOCOL),
   type: z.literal("ack"),
   panel: PanelIdSchema,
@@ -137,7 +137,7 @@ export const SpinnvillAckSchema = z.strictObject({
 })
 
 /** A state for a session NuVoxel Machines no longer has: send hello again. */
-export const SpinnvillRehelloSchema = z.strictObject({
+export const AppRehelloSchema = z.strictObject({
   v: z.literal(REMOTE_GAMEPAD_PROTOCOL),
   type: z.literal("rehello"),
   panel: PanelIdSchema,
@@ -145,9 +145,9 @@ export const SpinnvillRehelloSchema = z.strictObject({
   t: TimeSchema,
 })
 
-export const SpinnvillMessageSchema = z.discriminatedUnion("type", [
-  SpinnvillWelcomeSchema,
-  SpinnvillAckSchema,
-  SpinnvillRehelloSchema,
+export const AppMessageSchema = z.discriminatedUnion("type", [
+  AppWelcomeSchema,
+  AppAckSchema,
+  AppRehelloSchema,
 ])
-export type SpinnvillMessage = z.infer<typeof SpinnvillMessageSchema>
+export type AppMessage = z.infer<typeof AppMessageSchema>
