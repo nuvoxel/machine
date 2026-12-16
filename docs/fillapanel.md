@@ -72,7 +72,7 @@ What the display shows now: a 24-bit BMP (`image/bmp`, 800 × 480 landscape as a
 
 ```json
 {
-  "product": "FillaPanel",
+  "product": "NuVoxel Panel",
   "api": 1,
   "id": "fillapanel-z1p-014433",
   "version": "0.3.0",
@@ -127,6 +127,8 @@ What the display shows now: a 24-bit BMP (`image/bmp`, 800 × 480 landscape as a
   }
 }
 ```
+
+`product` is `"NuVoxel Panel"`, or `"FillaPanel"` before panel firmware 2026.12.15.001.
 
 | Field                            | Rule                                                                                                                                                    |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
