@@ -80,20 +80,25 @@ Once, when the repository is created on GitHub (`OWNER/REPO` below), with the Gi
 6. Under Settings → Actions → General, **Require actions to be pinned to a full-length commit SHA**. The workflows pin every action, and Dependabot ([dependabot.yml](../.github/dependabot.yml)) proposes new pins and npm updates monthly.
 7. Private vulnerability reporting, which [SECURITY.md](../SECURITY.md) points reporters to: `gh api -X PUT repos/OWNER/REPO/private-vulnerability-reporting`.
 
-The `release` environment needs five secrets, which release.yml and a release tag's Mac build both use:
+The `release` environment needs the Mac signing secrets, which release.yml and a release tag's Mac build both use: the certificate, and either an App Store Connect API key or an Apple ID with an app-specific password for notarization. With both, the API key is used.
 
-| Secret                     | Value                                                                                            |
-| -------------------------- | ------------------------------------------------------------------------------------------------ |
-| `MAC_CERTIFICATE_P12`      | The Developer ID Application certificate and its private key, exported as `.p12`, base64-encoded |
-| `MAC_CERTIFICATE_PASSWORD` | The password the `.p12` was exported with                                                        |
-| `APPLE_API_KEY_P8`         | The App Store Connect API key file (`AuthKey_<key id>.p8`), as text                              |
-| `APPLE_API_KEY_ID`         | That key's ID                                                                                    |
-| `APPLE_API_ISSUER`         | The issuer ID shown above the list of keys                                                       |
+| Secret                        | Value                                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| `MAC_CERTIFICATE_P12`         | The Developer ID Application certificate and its private key, exported as `.p12`, base64-encoded |
+| `MAC_CERTIFICATE_PASSWORD`    | The password the `.p12` was exported with                                                        |
+| `APPLE_API_KEY_P8`            | The App Store Connect API key file (`AuthKey_<key id>.p8`), as text                              |
+| `APPLE_API_KEY_ID`            | That key's ID                                                                                    |
+| `APPLE_API_ISSUER`            | The issuer ID shown above the list of keys                                                       |
+| `APPLE_ID`                    | Instead of the API key: the Apple ID of a member of the team                                     |
+| `APPLE_APP_SPECIFIC_PASSWORD` | An app-specific password for that Apple ID                                                       |
+| `APPLE_TEAM_ID`               | The team ID, under Membership details on developer.apple.com/account                             |
 
 To make them with the GitHub CLI:
 
 1. In Keychain Access → login → My Certificates, right-click **Developer ID Application: …**, choose **Export**, save a `.p12` and give it a password. Then run `base64 -i DeveloperID.p12 | gh secret set MAC_CERTIFICATE_P12 --env release` and `gh secret set MAC_CERTIFICATE_PASSWORD --env release` (it asks for the password), and delete the `.p12`.
 2. In App Store Connect → Users and Access → Integrations → App Store Connect API, add a team key with Developer access and download it (Apple offers the file once). Then run `gh secret set APPLE_API_KEY_P8 --env release < AuthKey_<key id>.p8`, `gh secret set APPLE_API_KEY_ID --env release --body <key id>` and `gh secret set APPLE_API_ISSUER --env release --body <issuer id>`.
+
+   Or, where the team has no App Store Connect API access yet: at account.apple.com → Sign-In and Security → App-Specific Passwords, make one for notarization. Then run `gh secret set APPLE_ID --env release --body <Apple ID>`, `gh secret set APPLE_APP_SPECIFIC_PASSWORD --env release` (it asks for the password) and `gh secret set APPLE_TEAM_ID --env release --body <team id>`.
 
 Until the app and the secrets are set, the release workflow stops with an error naming this page; a release tag's Mac build signs ad hoc without the secrets and fails when only some are set. For private repositories, GitHub bills macOS and Windows runner minutes at higher rates than Linux ones.
 
@@ -101,7 +106,7 @@ Until the app and the secrets are set, the release workflow stops with an error 
 
 After checks pass on a fork's `main`, which nuvoxel/machine is, **Checks and desktop builds** produces
 a universal macOS DMG and zip, signed ad hoc and not notarized, an unsigned Windows x64 NSIS installer
-and a Linux x64 AppImage. On a release tag, once the `release` environment has the five secrets above
+and a Linux x64 AppImage. On a release tag, once the `release` environment has the Mac signing secrets above
 and lets `v*` tags deploy, the Mac app is signed with NuVoxel's Developer ID, notarized and stapled,
 and the job checks that Gatekeeper accepts it. Find the downloads in the run's **Summary** or **Artifacts** for 14 days. The package archives include
 the commit ID, and the apps use the fork's GitHub Releases for update metadata.
