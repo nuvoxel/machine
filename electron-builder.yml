@@ -72,6 +72,10 @@ mac:
   # default entitlements. Fail rather than produce an unsigned app when it is missing; npm run
   # package:mac signs ad-hoc instead.
   forceCodeSigning: true
+  # Only the serial runtime's macOS prebuild: its Linux, Windows and Android ones would only make
+  # the app larger, and give codesign and the notary service files that are not for this Mac.
+  files:
+    - "!node_modules/@serialport/bindings-cpp/prebuilds/{android,linux,win32}-*/**"
   fileAssociations:
     - ext: [nc, cnc, gcode, tap, ngc, ospjob]
       name: NC program

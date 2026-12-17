@@ -68,18 +68,19 @@ Once, when the repository is created on GitHub (`OWNER/REPO` below), with the Gi
    gh secret set RELEASE_APP_PRIVATE_KEY --repo OWNER/REPO < <app name>.private-key.pem
    ```
 
-4. The `release` environment, whose secrets only runs on `main` can read:
+4. The `release` environment, whose secrets only runs on `main` and on release tags (`v*`) can read. The tag rule lets a tag's Mac build sign and notarize the app ([Packages on a fork](#packages-on-a-fork)):
 
    ```sh
    gh api -X PUT repos/OWNER/REPO/environments/release -F "deployment_branch_policy[protected_branches]=false" -F "deployment_branch_policy[custom_branch_policies]=true"
    gh api -X POST repos/OWNER/REPO/environments/release/deployment-branch-policies -f name=main -f type=branch
+   gh api -X POST repos/OWNER/REPO/environments/release/deployment-branch-policies -f name='v*' -f type=tag
    ```
 
 5. Immutable releases, so that nobody can change a published release's files or move its tag: `gh api -X PUT repos/OWNER/REPO/immutable-releases`.
 6. Under Settings → Actions → General, **Require actions to be pinned to a full-length commit SHA**. The workflows pin every action, and Dependabot ([dependabot.yml](../.github/dependabot.yml)) proposes new pins and npm updates monthly.
 7. Private vulnerability reporting, which [SECURITY.md](../SECURITY.md) points reporters to: `gh api -X PUT repos/OWNER/REPO/private-vulnerability-reporting`.
 
-The `release` environment needs five secrets:
+The `release` environment needs five secrets, which release.yml and a release tag's Mac build both use:
 
 | Secret                     | Value                                                                                            |
 | -------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -94,13 +95,15 @@ To make them with the GitHub CLI:
 1. In Keychain Access → login → My Certificates, right-click **Developer ID Application: …**, choose **Export**, save a `.p12` and give it a password. Then run `base64 -i DeveloperID.p12 | gh secret set MAC_CERTIFICATE_P12 --env release` and `gh secret set MAC_CERTIFICATE_PASSWORD --env release` (it asks for the password), and delete the `.p12`.
 2. In App Store Connect → Users and Access → Integrations → App Store Connect API, add a team key with Developer access and download it (Apple offers the file once). Then run `gh secret set APPLE_API_KEY_P8 --env release < AuthKey_<key id>.p8`, `gh secret set APPLE_API_KEY_ID --env release --body <key id>` and `gh secret set APPLE_API_ISSUER --env release --body <issuer id>`.
 
-Until the app and the secrets are set, the release workflow stops with an error naming this page. For private repositories, GitHub bills macOS and Windows runner minutes at higher rates than Linux ones.
+Until the app and the secrets are set, the release workflow stops with an error naming this page; a release tag's Mac build signs ad hoc without the secrets and fails when only some are set. For private repositories, GitHub bills macOS and Windows runner minutes at higher rates than Linux ones.
 
 ## Packages on a fork
 
 After checks pass on a fork's `main`, which nuvoxel/machine is, **Checks and desktop builds** produces
 a universal macOS DMG and zip, signed ad hoc and not notarized, an unsigned Windows x64 NSIS installer
-and a Linux x64 AppImage. Find the downloads in the run's **Summary** or **Artifacts** for 14 days. The package archives include
+and a Linux x64 AppImage. On a release tag, once the `release` environment has the five secrets above
+and lets `v*` tags deploy, the Mac app is signed with NuVoxel's Developer ID, notarized and stapled,
+and the job checks that Gatekeeper accepts it. Find the downloads in the run's **Summary** or **Artifacts** for 14 days. The package archives include
 the commit ID, and the apps use the fork's GitHub Releases for update metadata.
 
 - Use **Actions → Checks and desktop builds → Run workflow** to build a selected
@@ -114,8 +117,8 @@ the commit ID, and the apps use the fork's GitHub Releases for update metadata.
   available to installed apps. Each release uses a new version and tag.
 - An ad hoc signed Mac app cannot update itself: Squirrel.Mac accepts an update
   only when it carries the same Developer ID signature as the installed app. Mac
-  users download each release until the app is signed with a Developer ID
-  certificate (the release app setup above).
+  users who installed an ad hoc build download the first signed release once;
+  from then on it updates itself.
 - For a local Linux package, use Node 24, run `npm ci`, then run
   `npm run dist:linux -- --publish never`. The output goes to `release/`.
   If building for a fork locally, pass
@@ -178,7 +181,7 @@ Once the foundation has accepted the project and SignPath has created its organi
    gh variable set SIGNPATH_SIGNING_POLICY_SLUG --repo OWNER/REPO --body release-signing
    ```
 
-   The token is a repository secret because a fork's release tag cannot use the `release` environment, which only `main` deploys to. It can only ask for signatures, each of which an approver still approves.
+   The token is a repository secret, so a release tag's Windows build can use it without the `release` environment. It can only ask for signatures, each of which an approver still approves.
 
 Without all four, the action builds the installer unsigned and says so in the run's notices. electron-updater checks an update's Authenticode signature only against a publisher named in `app-update.yml`, and the build names none, so the NuVoxel manifest signature is still what vouches for an update ([Updates](#updates)).
 

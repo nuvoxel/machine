@@ -2,7 +2,7 @@
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-This policy covers the Windows releases of NuVoxel Machines, the desktop app in this repository, which [NuVoxel](https://nuvoxel.com) maintains and releases from [nuvoxel/machine](https://github.com/nuvoxel/machine). They are to be signed through SignPath Foundation's program for open-source projects; until the project is accepted they ship unsigned ([Signing on Windows](docs/releasing.md#signing-on-windows)). The Mac app is not signed with a Developer ID certificate or notarized yet, and is outside this policy.
+This policy covers the Windows releases of NuVoxel Machines, the desktop app in this repository, which [NuVoxel](https://nuvoxel.com) maintains and releases from [nuvoxel/machine](https://github.com/nuvoxel/machine). They are to be signed through SignPath Foundation's program for open-source projects; until the project is accepted they ship unsigned ([Signing on Windows](docs/releasing.md#signing-on-windows)). The Mac app is signed with NuVoxel's own Apple Developer ID certificate and notarized by Apple once that certificate is set up ([Packages on a fork](docs/releasing.md#packages-on-a-fork)), and is outside this policy.
 
 ## What is signed
 
